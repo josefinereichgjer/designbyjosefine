@@ -294,5 +294,16 @@ window.PROJECTS = [
     tags: ["Strategisk design"],
     cover: "./assets/we-banner.webp",
     images: ["./assets/doorskilt.webp"],
+  },
+  {
+    id: "afb-eksamen",
+    group: "case-study",
+    skipBuild: true,
+    title: "AFB eksamen og flashcards",
+    subtitle: "Øvingsplattform for nasjonal deleksamen i AFB",
+    year: "2026",
+    tags: ["Konsept", "UX/UI", "Utvikling"],
+    cover: "./assets/afb/1-alle-enheter-2000.webp",
+    images: ["./assets/afb/1-alle-enheter-2000.webp"],
   }
 ];

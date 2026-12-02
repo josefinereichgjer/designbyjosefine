@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <script src="./ink-transition.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="format-detection" content="telephone=no">
+  <title>AFB eksamen og flashcards — Josefine RG</title>
+  <meta name="description" content="AFB eksamen og flashcards: en gratis øvingsplattform for nasjonal deleksamen i anatomi, fysiologi og biokjemi, med flashcards, tidligere NOKUT-eksamener og automatisk retting." />
+  <link rel="preload" href="./assets/fonts/inclusive-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=45" />
+  <style>
+    /* Case page following sunny.html's structure (hero, summary cards, eyebrow +
+       heading + prose rows), reskinned with AFB's deep anatomy-chart red. All tokens
+       are scoped to .proj-main so nothing leaks to shared components. */
+    .proj-main {
+      --afb-paper:       #FFFFFF;
+      --afb-ink:         #1E1415;
+      --afb-ink-muted:   #5A4F50;
+      --afb-ink-faint:   #7D7273;
+      --afb-hairline:    rgba(30, 20, 21, .12);
+      --afb-red:         #C00000;
+      --afb-red-deep:    #8E0B0B;
+      --afb-red-soft:    #FBEDEC;
+      --afb-serif: "Averia Serif Libre", Georgia, serif;
+      --afb-sans: "Inclusive Sans", -apple-system, sans-serif;
+
+      --t-display-xl: clamp(2.25rem, 6vw, 5rem);
+      --t-display-l:  clamp(1.5rem, 2.6vw, 2.25rem);
+      --t-display-m:  clamp(1.375rem, 2.2vw, 1.875rem);
+      --t-lead:       1.1875rem;
+      --t-body:       1rem;
+      --t-meta:       0.6875rem;
+
+      --radius-content: 20px;
+      --section-y: clamp(56px, 7vw, 120px);
+      --col-gap: clamp(24px, 3vw, 48px);
+      --fig-gap: clamp(32px, 4vw, 56px);
+      --pad-x: clamp(1.25rem, 5vw, 5rem);
+      background: var(--afb-paper);
+      overflow-x: clip;
+    }
+    .proj-main img { max-width: 100%; height: auto; }
+
+    /* Hero — title, subtitle, CTA, then the all-devices mockup on white (the mockups have white backgrounds) */
+    .afb-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(96px, 12vw, 150px) var(--pad-x) 0;
+    }
+    .afb-hero__eyebrow {
+      font-family: var(--afb-sans);
+      font-size: var(--t-meta);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--afb-red);
+      margin: 0 0 18px;
+    }
+    .afb-hero__title {
+      font-family: var(--afb-sans);
+      font-weight: 600;
+      font-size: var(--t-display-xl);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--afb-ink);
+      margin: 0;
+      max-width: 16ch;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .afb-hero__tagline {
+      font-family: var(--afb-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+      line-height: 1.4;
+      color: var(--afb-ink-muted);
+      max-width: 34ch;
+      margin: clamp(14px, 2vw, 22px) 0 0;
+      text-wrap: balance;
+    }
+    .afb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      margin-top: clamp(24px, 3vw, 36px);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-family: var(--afb-sans);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: var(--afb-red);
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .afb-btn:hover { background: var(--afb-red-deep); opacity: 1; }
+    .afb-btn:focus-visible { outline: 2px solid var(--afb-ink); outline-offset: 3px; }
+    .afb-btn svg { flex: none; }
+    .afb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .afb-hero__figure { margin: clamp(16px, 3vw, 40px) auto 0; max-width: 1200px; width: 100%; }
+    .afb-hero__figure img { display: block; width: 100%; height: auto; }
+
+    /* Shared figure caption — bold lead sentence, muted remainder, readable width */
+    .afb-caption {
+      font-family: var(--afb-sans);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--afb-ink-muted);
+      margin: 12px auto 0;
+      max-width: 62ch;
+      text-align: left;
+    }
+    .afb-caption strong { color: var(--afb-ink); font-weight: 600; }
+    .afb-hero__figure .afb-caption { text-align: center; }
+
+    /* Summary — Project + Details cards */
+    .afb-summary { background: #FAFAFA; margin-top: calc(var(--section-y) * 0.5); padding: calc(var(--section-y) * 0.5) var(--pad-x); }
+    .afb-summary__grid { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .afb-summary__card { background: #F2F2F2; border-radius: var(--radius-content); padding: clamp(24px, 3vw, 32px); }
+    .afb-summary__label { font-family: var(--afb-sans); font-size: 14px; color: #757575; margin: 0 0 6px; }
+    .afb-summary__heading { font-family: var(--afb-serif); font-weight: 400; font-size: var(--t-display-m); letter-spacing: -0.01em; color: #1A1A1A; margin: 0 0 12px; text-wrap: balance; }
+    .afb-summary__body { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.65; color: #5C5C5C; margin: 0; }
+    .afb-summary__meta { margin: 0; }
+    .afb-summary__row { padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.08); display: flex; flex-direction: column-reverse; gap: 4px; }
+    .afb-summary__row:first-child { padding-top: 0; }
+    .afb-summary__row:last-child { border-bottom: none; padding-bottom: 0; }
+    .afb-summary__row dt { font-family: var(--afb-sans); font-size: 14px; color: #757575; }
+    .afb-summary__row dd { font-family: var(--afb-sans); font-size: 15px; font-weight: 600; line-height: 1.5; color: #1A1A1A; margin: 0; }
+    @media (max-width: 800px) { .afb-summary__grid { grid-template-columns: 1fr; } }
+
+    /* Statement rows — eyebrow, heading left, prose right (stacks under 900px) */
+    .afb-stmt { padding: calc(var(--section-y) * 0.5) var(--pad-x); }
+    .afb-stmt__inner { max-width: 1040px; margin: 0 auto; }
+    .afb-stmt__eyebrow { font-family: var(--afb-sans); font-size: var(--t-meta); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--afb-ink-faint); margin: 0 0 24px; }
+    .afb-stmt__row { display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: var(--col-gap); align-items: start; }
+    .afb-stmt__heading { font-family: var(--afb-serif); font-size: var(--t-display-l); line-height: 1.12; letter-spacing: -0.015em; margin: 6px 0 0; font-weight: 400; color: var(--afb-ink); text-wrap: balance; max-width: 22ch; }
+    .afb-stmt__prose { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.7; color: var(--afb-ink-muted); max-width: 68ch; }
+    .afb-stmt__prose p { margin: 0 0 14px; }
+    .afb-stmt__prose p:last-child { margin-bottom: 0; }
+    .afb-stmt__lead { font-size: var(--t-lead); line-height: 1.55; color: var(--afb-ink); }
+    @media (max-width: 900px) {
+      .afb-stmt__row { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    /* The four practice modes */
+    .afb-modes { list-style: none; margin: var(--fig-gap) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .afb-modes__item { background: var(--afb-red-soft); border-radius: var(--radius-content); padding: clamp(20px, 2.6vw, 28px); }
+    .afb-modes__num { font-family: var(--afb-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--afb-red); margin: 0 0 10px; }
+    .afb-modes__title { font-family: var(--afb-serif); font-weight: 400; font-size: 1.375rem; color: var(--afb-ink); margin: 0 0 8px; }
+    .afb-modes__body { font-family: var(--afb-sans); font-size: 0.9375rem; line-height: 1.6; color: var(--afb-ink-muted); margin: 0; }
+    .afb-note { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.65; color: var(--afb-ink); margin: 24px 0 0; max-width: 68ch; }
+    @media (max-width: 640px) { .afb-modes { grid-template-columns: 1fr; } }
+
+    /* Gallery — two up on wide screens, one per row below 900px */
+    .afb-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); margin-top: var(--fig-gap); }
+    .afb-gallery figure { margin: 0; min-width: 0; }
+    .afb-gallery img { display: block; width: 100%; height: auto; }
+    .afb-gallery .afb-caption { margin-left: 0; }
+    @media (max-width: 900px) { .afb-gallery { grid-template-columns: 1fr; } }
+
+    /* Footer, this page only — hairline top rule */
+    .afb-footer { background: transparent; border-top: 1px solid rgba(30, 20, 21, .12); }
+    .afb-footer .site-footer__link { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+
+<body class="project-page">
+  <a class="skip-link" href="#content">Hopp til innhold</a>
+
+  <header class="proj-header" id="projHeader">
+    <div class="proj-header__inner">
+      <a class="proj-header__logo" href="./index.html">JOSEFINE R.G</a>
+      <nav class="proj-header__nav" id="projNav">
+        <a class="proj-header__link proj-header__link--active" href="./index.html">Arbeider</a>
+        <a class="proj-header__link" href="./about.html">Om meg</a>
+      </nav>
+      <button class="proj-header__toggle" id="projToggle" aria-label="Meny" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="proj-main" id="content">
+
+    <section class="afb-hero">
+      <p class="afb-hero__eyebrow">Konsept · UX/UI · Utvikling</p>
+      <h1 class="afb-hero__title">AFB eksamen og flashcards</h1>
+      <p class="afb-hero__tagline">Øvingsplattform for nasjonal deleksamen i anatomi, fysiologi og biokjemi</p>
+      <a class="afb-btn" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
+        Besøk nettsiden
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="afb-sr">(åpnes i ny fane)</span>
+      </a>
+      <figure class="afb-hero__figure">
+        <img
+          src="./assets/afb/1-alle-enheter-2000.webp"
+          srcset="./assets/afb/1-alle-enheter-1000.webp 1000w, ./assets/afb/1-alle-enheter-2000.webp 2000w"
+          sizes="(max-width: 1200px) 100vw, 1200px"
+          width="2000" height="1250"
+          alt="AFB-plattformen vist på PC, nettbrett og mobil: flashcard-visning med spørsmålet «Hva gjør T-hjelpecellene?», en «Skriv svaret»-oppgave med figur av hjertet, og et flashcard om interferon."
+          fetchpriority="high" decoding="async">
+        <figcaption class="afb-caption"><strong>Én plattform, alle skjermer.</strong> Siden tilpasser seg PC, nettbrett og mobil, så man kan øve hvor som helst.</figcaption>
+      </figure>
+    </section>
+
+    <section class="afb-summary">
+      <div class="afb-summary__grid">
+        <div class="afb-summary__card">
+          <p class="afb-summary__label">Prosjekt</p>
+          <h2 class="afb-summary__heading">AFB eksamen og flashcards</h2>
+          <p class="afb-summary__body">En gratis nettside bygget på notatene mine fra hele semesteret, med flashcards, tidligere NOKUT-eksamener, automatisk retting og statistikk over egen fremgang.</p>
+        </div>
+        <div class="afb-summary__card">
+          <dl class="afb-summary__meta">
+            <div class="afb-summary__row">
+              <dt>Rolle</dt>
+              <dd>Konsept, innhold, UX/UI-design og utvikling</dd>
+            </div>
+            <div class="afb-summary__row">
+              <dt>Verktøy</dt>
+              <dd>HTML, CSS, JavaScript, Firebase, GitHub Pages, Notion, Claude (AI-assistanse)</dd>
+            </div>
+            <div class="afb-summary__row">
+              <dt>År</dt>
+              <dd>2026</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <article class="project" id="project">
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Utfordringen</p>
+          <div class="afb-stmt__row">
+            <h2 class="afb-stmt__heading">Stort pensum, spredte eksamensoppgaver.</h2>
+            <div class="afb-stmt__prose">
+              <p class="afb-stmt__lead">Pensumet i AFB er stort, og eksamensoppgavene fra NOKUT ligger spredt i PDF-er.</p>
+              <p>Jeg ville samle alt på ett sted, så det ble lettere å øve aktivt i stedet for bare å lese.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Løsningen</p>
+          <div class="afb-stmt__row">
+            <h2 class="afb-stmt__heading">Fire måter å øve på.</h2>
+            <div class="afb-stmt__prose">
+              <p class="afb-stmt__lead">En gratis nettside bygget på notatene mine fra hele semesteret, med fire måter å øve på.</p>
+            </div>
+          </div>
+          <ul class="afb-modes">
+            <li class="afb-modes__item">
+              <p class="afb-modes__num">01</p>
+              <h3 class="afb-modes__title">Flashcards</h3>
+              <p class="afb-modes__body">Over 1100 kort sortert etter kapittel. Kortene man sliter med, kommer oftere igjen (spaced repetition).</p>
+            </li>
+            <li class="afb-modes__item">
+              <p class="afb-modes__num">02</p>
+              <h3 class="afb-modes__title">Eksamen</h3>
+              <p class="afb-modes__body">Tidligere NOKUT-eksamener fra 2016–2026 med fasit og forklaring, også figuroppgaver. Kan tas som en hel eksamen på tid.</p>
+            </li>
+            <li class="afb-modes__item">
+              <p class="afb-modes__num">03</p>
+              <h3 class="afb-modes__title">Skriv svaret</h3>
+              <p class="afb-modes__body">Over 500 spørsmål der man skriver svaret selv og får det rettet automatisk, inkludert figurer og fyll-inn-oppgaver.</p>
+            </li>
+            <li class="afb-modes__item">
+              <p class="afb-modes__num">04</p>
+              <h3 class="afb-modes__title">Statistikk</h3>
+              <p class="afb-modes__body">Viser hva man kan, og hva man bør øve mer på.</p>
+            </li>
+          </ul>
+          <p class="afb-note">Brukere kan lage konto, få fremgangen lagret og lage sine egne flashcards.</p>
+
+          <div class="afb-gallery">
+            <figure>
+              <img
+                src="./assets/afb/4-desktop-1000.webp"
+                srcset="./assets/afb/4-desktop-1000.webp 1000w, ./assets/afb/4-desktop-2000.webp 2000w"
+                sizes="(max-width: 900px) 100vw, 520px"
+                width="1000" height="625"
+                alt="Eksamensfanen på PC: NOKUT april 2026 med 42 oppgaver, knapp for eksamensmodus og en riktig/galt-oppgave om blodårene."
+                loading="lazy" decoding="async">
+              <figcaption class="afb-caption"><strong>Ekte eksamensoppgaver.</strong> Alle NOKUT-eksamener fra 2016 til 2026, samlet og sortert, med eksamensmodus og tidtaker.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="./assets/afb/2-mobil-tre-1000.webp"
+                srcset="./assets/afb/2-mobil-tre-1000.webp 1000w, ./assets/afb/2-mobil-tre-2000.webp 2000w"
+                sizes="(max-width: 900px) 100vw, 520px"
+                width="1000" height="625"
+                alt="Tre mobiler med flashcards: spørsmålet «Hva er interferon?», baksiden med svar og illustrasjon, og en fyll-inn-oppgave om T-hjelpecellene."
+                loading="lazy" decoding="async">
+              <figcaption class="afb-caption"><strong>Flashcards i lomma.</strong> Over 1100 kort fra hele pensum, med figurer og fyll-inn-oppgaver.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Design</p>
+          <div class="afb-stmt__row">
+            <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
+            <div class="afb-stmt__prose">
+              <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende.</p>
+              <p>Grensesnittet er bevisst enkelt med én oppgave om gangen, så det ikke blir overveldende.</p>
+            </div>
+          </div>
+
+          <div class="afb-gallery">
+            <figure>
+              <img
+                src="./assets/afb/3-ipad-1000.webp"
+                srcset="./assets/afb/3-ipad-1000.webp 1000w, ./assets/afb/3-ipad-2000.webp 2000w"
+                sizes="(max-width: 900px) 100vw, 520px"
+                width="1000" height="625"
+                alt="To nettbrett: et flashcard med utdypende svar om kjemotakse og diapedese, og en «Skriv svaret»-oppgave der man skal navngi struktur nummer 9 på en figur av hjertet."
+                loading="lazy" decoding="async">
+              <figcaption class="afb-caption"><strong>Fra definisjon til forståelse.</strong> Korte svar først, med utdyping man kan åpne ved behov, og figuroppgaver som rettes automatisk.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="./assets/afb/5-mobil-eksamen-1000.webp"
+                srcset="./assets/afb/5-mobil-eksamen-1000.webp 1000w, ./assets/afb/5-mobil-eksamen-2000.webp 2000w"
+                sizes="(max-width: 900px) 100vw, 520px"
+                width="1000" height="625"
+                alt="To mobiler: eksamensfanen med riktig/galt-påstander om blodårene, og en «Skriv svaret»-oppgave om skjelettet med svarfelt."
+                loading="lazy" decoding="async">
+              <figcaption class="afb-caption"><strong>Aktiv øving fremfor lesing.</strong> Eksamensoppgaver og «Skriv svaret» fungerer like godt på mobil.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Resultat</p>
+          <div class="afb-stmt__row">
+            <h2 class="afb-stmt__heading">Brukt frem mot eksamen.</h2>
+            <div class="afb-stmt__prose">
+              <p class="afb-stmt__lead">Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
+              <a class="afb-btn" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
+                Besøk nettsiden
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="afb-sr">(åpnes i ny fane)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <div class="proj-adjacent-cards">
+      <a class="proj-adjacent-card proj-adjacent-card--prev" href="./we-visuell-profil.html">
+        <img class="proj-adjacent-card__img" src="./assets/we-banner.webp" alt="Stiftelsen WE" loading="lazy">
+        <div class="proj-adjacent-card__label">
+          <span class="proj-adjacent-card__dir">←</span>
+          <span class="proj-adjacent-card__name">Stiftelsen WE</span>
+        </div>
+      </a>
+      <a class="proj-adjacent-card proj-adjacent-card--next" href="./emanuel-vigeland.html">
+        <img class="proj-adjacent-card__img" src="./assets/norvald/homepage-em.webp" alt="Emanuel Vigeland Museum" loading="lazy">
+        <div class="proj-adjacent-card__label">
+          <span class="proj-adjacent-card__name">Emanuel Vigeland Museum</span>
+          <span class="proj-adjacent-card__dir">→</span>
+        </div>
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer afb-footer">
+    <span class="site-footer__copy">&copy; 2026 Josefine Reichelt Gjertsen</span>
+    <div class="site-footer__links">
+      <a href="mailto:josefinegjertsen@gmail.com" aria-label="E-post" class="site-footer__link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/josefine-reichelt-gjertsen-34ab8926b/" target="_blank" rel="noopener" aria-label="LinkedIn" class="site-footer__link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M12 10v7m0-5a3 3 0 0 1 6 0v5"/></svg>
+      </a>
+      <a href="https://www.facebook.com/josefine.gjertsen" target="_blank" rel="noopener" aria-label="Facebook" class="site-footer__link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    var header = document.getElementById('projHeader');
+    var toggle = document.getElementById('projToggle');
+    toggle.addEventListener('click', function() {
+      var open = header.classList.toggle('proj-header--open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function(e) {
+      if (!header.contains(e.target)) {
+        header.classList.remove('proj-header--open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+  </script>
+</body>
+</html>
