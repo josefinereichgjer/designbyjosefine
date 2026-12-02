@@ -300,7 +300,7 @@ window.PROJECTS = [
     group: "case-study",
     skipBuild: true,
     title: "AFB eksamen og flashcards",
-    subtitle: "Øvingsplattform for nasjonal deleksamen i AFB",
+    subtitle: "Øvingsplattform for nasjonal eksamen i AFB",
     year: "2026",
     tags: ["Konsept", "UX/UI", "Utvikling"],
     cover: "./assets/afb/1-alle-enheter-2000.webp",

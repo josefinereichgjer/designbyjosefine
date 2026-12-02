@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="format-detection" content="telephone=no">
   <title>AFB eksamen og flashcards — Josefine RG</title>
-  <meta name="description" content="AFB eksamen og flashcards: en gratis øvingsplattform for nasjonal deleksamen i anatomi, fysiologi og biokjemi, med flashcards, tidligere NOKUT-eksamener og automatisk retting." />
+  <meta name="description" content="AFB eksamen og flashcards: en gratis øvingsplattform for nasjonal eksamen i anatomi, fysiologi og biokjemi, med flashcards, tidligere NOKUT-eksamener og automatisk retting." />
   <link rel="preload" href="./assets/fonts/inclusive-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=45" />
   <style>
@@ -26,11 +26,11 @@
       --afb-sans: "Inclusive Sans", -apple-system, sans-serif;
 
       --t-display-xl: clamp(2.25rem, 6vw, 5rem);
-      --t-display-l:  clamp(1.5rem, 2.6vw, 2.25rem);
-      --t-display-m:  clamp(1.375rem, 2.2vw, 1.875rem);
-      --t-lead:       1.1875rem;
-      --t-body:       1rem;
-      --t-meta:       0.6875rem;
+      --t-display-l:  clamp(1.75rem, 3vw, 2.625rem);
+      --t-display-m:  clamp(1.5rem, 2.4vw, 2rem);
+      --t-lead:       clamp(1.1875rem, 1.6vw, 1.375rem);
+      --t-body:       clamp(1.0625rem, 1.3vw, 1.1875rem);
+      --t-meta:       0.8125rem;
 
       --radius-content: 20px;
       --section-y: clamp(56px, 7vw, 120px);
@@ -74,7 +74,7 @@
     .afb-hero__tagline {
       font-family: var(--afb-serif);
       font-style: italic;
-      font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+      font-size: clamp(1.375rem, 2.6vw, 2.125rem);
       line-height: 1.4;
       color: var(--afb-ink-muted);
       max-width: 34ch;
@@ -91,7 +91,7 @@
       padding: 12px 26px;
       border-radius: 999px;
       font-family: var(--afb-sans);
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 500;
       letter-spacing: 0.02em;
       color: #fff;
@@ -110,10 +110,10 @@
     /* Shared figure caption — bold lead sentence, muted remainder, readable width */
     .afb-caption {
       font-family: var(--afb-sans);
-      font-size: 0.9375rem;
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
       line-height: 1.55;
       color: var(--afb-ink-muted);
-      margin: 12px auto 0;
+      margin: 14px auto 0;
       max-width: 62ch;
       text-align: left;
     }
@@ -124,20 +124,20 @@
     .afb-summary { background: #FAFAFA; margin-top: calc(var(--section-y) * 0.5); padding: calc(var(--section-y) * 0.5) var(--pad-x); }
     .afb-summary__grid { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .afb-summary__card { background: #F2F2F2; border-radius: var(--radius-content); padding: clamp(24px, 3vw, 32px); }
-    .afb-summary__label { font-family: var(--afb-sans); font-size: 14px; color: #757575; margin: 0 0 6px; }
+    .afb-summary__label { font-family: var(--afb-sans); font-size: 15px; color: #757575; margin: 0 0 6px; }
     .afb-summary__heading { font-family: var(--afb-serif); font-weight: 400; font-size: var(--t-display-m); letter-spacing: -0.01em; color: #1A1A1A; margin: 0 0 12px; text-wrap: balance; }
     .afb-summary__body { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.65; color: #5C5C5C; margin: 0; }
     .afb-summary__meta { margin: 0; }
     .afb-summary__row { padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.08); display: flex; flex-direction: column-reverse; gap: 4px; }
     .afb-summary__row:first-child { padding-top: 0; }
     .afb-summary__row:last-child { border-bottom: none; padding-bottom: 0; }
-    .afb-summary__row dt { font-family: var(--afb-sans); font-size: 14px; color: #757575; }
-    .afb-summary__row dd { font-family: var(--afb-sans); font-size: 15px; font-weight: 600; line-height: 1.5; color: #1A1A1A; margin: 0; }
+    .afb-summary__row dt { font-family: var(--afb-sans); font-size: 15px; color: #757575; }
+    .afb-summary__row dd { font-family: var(--afb-sans); font-size: 17px; font-weight: 600; line-height: 1.5; color: #1A1A1A; margin: 0; }
     @media (max-width: 800px) { .afb-summary__grid { grid-template-columns: 1fr; } }
 
     /* Statement rows — eyebrow, heading left, prose right (stacks under 900px) */
     .afb-stmt { padding: calc(var(--section-y) * 0.5) var(--pad-x); }
-    .afb-stmt__inner { max-width: 1040px; margin: 0 auto; }
+    .afb-stmt__inner { max-width: 1120px; margin: 0 auto; }
     .afb-stmt__eyebrow { font-family: var(--afb-sans); font-size: var(--t-meta); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--afb-ink-faint); margin: 0 0 24px; }
     .afb-stmt__row { display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); gap: var(--col-gap); align-items: start; }
     .afb-stmt__heading { font-family: var(--afb-serif); font-size: var(--t-display-l); line-height: 1.12; letter-spacing: -0.015em; margin: 6px 0 0; font-weight: 400; color: var(--afb-ink); text-wrap: balance; max-width: 22ch; }
@@ -152,9 +152,9 @@
     /* The four practice modes */
     .afb-modes { list-style: none; margin: var(--fig-gap) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .afb-modes__item { background: var(--afb-red-soft); border-radius: var(--radius-content); padding: clamp(20px, 2.6vw, 28px); }
-    .afb-modes__num { font-family: var(--afb-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--afb-red); margin: 0 0 10px; }
-    .afb-modes__title { font-family: var(--afb-serif); font-weight: 400; font-size: 1.375rem; color: var(--afb-ink); margin: 0 0 8px; }
-    .afb-modes__body { font-family: var(--afb-sans); font-size: 0.9375rem; line-height: 1.6; color: var(--afb-ink-muted); margin: 0; }
+    .afb-modes__num { font-family: var(--afb-sans); font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--afb-red); margin: 0 0 10px; }
+    .afb-modes__title { font-family: var(--afb-serif); font-weight: 400; font-size: clamp(1.5rem, 2vw, 1.75rem); color: var(--afb-ink); margin: 0 0 8px; }
+    .afb-modes__body { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.6; color: var(--afb-ink-muted); margin: 0; }
     .afb-note { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.65; color: var(--afb-ink); margin: 24px 0 0; max-width: 68ch; }
     @media (max-width: 640px) { .afb-modes { grid-template-columns: 1fr; } }
 
@@ -196,7 +196,7 @@
     <section class="afb-hero">
       <p class="afb-hero__eyebrow">Konsept · UX/UI · Utvikling</p>
       <h1 class="afb-hero__title">AFB eksamen og flashcards</h1>
-      <p class="afb-hero__tagline">Øvingsplattform for nasjonal deleksamen i anatomi, fysiologi og biokjemi</p>
+      <p class="afb-hero__tagline">Øvingsplattform for nasjonal eksamen i anatomi, fysiologi og biokjemi</p>
       <a class="afb-btn" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
         Besøk nettsiden
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
