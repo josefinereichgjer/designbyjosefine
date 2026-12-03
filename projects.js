@@ -303,7 +303,7 @@ window.PROJECTS = [
     subtitle: "Øvingsplattform for nasjonal eksamen i AFB",
     year: "2026",
     tags: ["Konsept", "UX/UI", "Utvikling"],
-    cover: "./assets/afb/1-alle-enheter-2000.webp",
-    images: ["./assets/afb/1-alle-enheter-2000.webp"],
+    cover: "./assets/afb/16-statistikk-2000.webp",
+    images: ["./assets/afb/16-statistikk-2000.webp"],
   }
 ];
