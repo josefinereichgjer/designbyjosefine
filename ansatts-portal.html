@@ -334,54 +334,27 @@
       .tn-stmt__row--split .tn-stmt__media { order: 0; }
     }
 
-    /* Quote card: photo with a frosted-glass panel holding a readable pull-quote */
-    .tn-quote { display: flex; align-items: flex-end; justify-content: flex-end; min-height: clamp(320px,42vw,540px); padding-bottom: clamp(12px,1.8vw,22px); isolation: isolate; }
-    .tn-quote img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(0.97); }
-    .tn-quote::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(60% 90% at 82% 100%, rgba(0,0,0,.55), transparent 70%),
-        linear-gradient(to top, rgba(0,0,0,.4), transparent 65%);
-      pointer-events: none;
-    }
-    .tn-quote__text {
-      position: relative;
-      z-index: 1;
-      max-width: 42ch;
-      margin: 0;
-      padding: clamp(24px,3.5vw,40px) clamp(14px,2vw,24px) clamp(24px,3.5vw,40px) clamp(24px,3.5vw,40px);
-      font-family: var(--tn-sans);
-      font-size: clamp(0.85rem,1.55vw,1.2rem);
-      font-weight: 400;
-      line-height: 1.35;
-      color: #fff;
-      text-align: right;
-      text-shadow: 0 2px 14px rgba(0,0,0,.5);
-    }
-    .tn-quote__attr {
-      display: block;
-      margin-top: 16px;
-      font-family: var(--tn-sans);
-      font-size: 15px;
-      font-weight: 400;
-      font-style: normal;
-      letter-spacing: 0;
-      text-transform: none;
-      color: rgba(255,255,255,.66);
-    }
+    /* Quote: clean photo with the pull-quote beside it (desktop) or under it (mobile) — no text on the image */
+    .tn-quote { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin: var(--fig-gap) 0 0; }
+    .tn-quote__photo { margin: 0; }
+    .tn-quote__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .tn-quote__text { margin: 0; padding-left: clamp(18px, 2vw, 28px); border-left: 2px solid var(--tn-accent-gold); }
+    .tn-quote__text p { font-family: var(--tn-serif); font-size: var(--t-display-m); line-height: 1.3; color: var(--tn-ink); margin: 0; text-wrap: pretty; }
+    .tn-quote__attr { display: block; margin-top: 18px; font-family: var(--tn-sans); font-size: var(--t-body); font-style: normal; color: var(--tn-ink-muted); }
+    @media (max-width: 900px) { .tn-quote { grid-template-columns: 1fr; gap: 24px; } }
+
     @media (max-width: 900px) {
       .tn-stmt__row { grid-template-columns: 1fr; }
       .tn-stmt__row > .tn-stmt__heading { grid-column: 1; max-width: 28ch; }
       .tn-stmt__row > .tn-stmt__prose { grid-column: 1; max-width: 100%; }
-      .tn-quote { padding-bottom: 6px; }
-      .tn-quote__text { padding: 16px 16px 18px; }
     }
-    /* Narrower wrap on desktop only, so the right-aligned quote doesn't leave a single short
-       word orphaned on its own last line. */
+    /* Desktop: larger running text and small labels (mobile sizes unchanged) */
     @media (min-width: 901px) {
-      .tn-quote__text { max-width: 36ch; }
+      .proj-main { --t-lead: 1.375rem; --t-body: 1.1875rem; --t-meta: 0.8125rem; }
+      .tn-summary__label { font-size: 15px; }
+      .tn-summary__value { font-size: 17px; }
+      .proj-team-card p { font-size: 15px; }
+      .tn-fig-caption { font-size: 0.9375rem; }
     }
 
     /* Flow line used inside the Design 2/3 and 3/3 spec lists (e.g. "Login → Hjem → Kalender → Vaktdetaljer") */
@@ -613,15 +586,15 @@
                   <p>Vi gjennomførte et semi-strukturert intervju med Mari-Mette, daglig leder for begge virksomhetene, for å forstå hvordan arbeidsdagen faktisk fungerte. Vi valgte semi-strukturert nettopp for å fange opp det vi ikke visste at vi lette etter.</p>
                 </div>
               </div>
-              <figure style="margin:0;">
-                <div class="tn-stmt__media tn-stmt__media--photo tn-quote">
+              <div class="tn-quote">
+                <figure class="tn-quote__photo">
                   <img src="./assets/norvald/marimette.webp" alt="Mari-Mette bak disken hos Norvald" loading="lazy" decoding="async">
-                  <blockquote class="tn-quote__text">
-                    «Driften er avhengig av flere separate systemer, noe som gjør kommunikasjon, vaktplanlegging og opplæring unødvendig tidkrevende.»
-                  </blockquote>
-                </div>
-                <figcaption class="tn-fig-caption">Mari-Mette driver begge stedene med samme ledelse.</figcaption>
-              </figure>
+                </figure>
+                <blockquote class="tn-quote__text">
+                  <p>«Driften er avhengig av flere separate systemer, noe som gjør kommunikasjon, vaktplanlegging og opplæring unødvendig tidkrevende.»</p>
+                  <footer class="tn-quote__attr">Mari-Mette, daglig leder for Tjønnås og Norvald</footer>
+                </blockquote>
+              </div>
             </div>
           </section>
 
