@@ -26,6 +26,8 @@
       transition: background .2s; flex-shrink: 0;
     }
     .strip-dot.is-active { background: #960C0C; }
+    .strip-dot:focus { outline: none; }
+    .strip-dot:focus-visible { outline: 2px solid #960C0C; outline-offset: 3px; }
 
     /* Original modals */
     .original-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; align-items:center; justify-content:center; }
@@ -151,7 +153,6 @@
     <figure class="strip-ss__slide project__figure" style="cursor:zoom-in"><img loading="lazy" decoding="async" draggable="false" src="./assets/reiiiina.webp" alt="Reina Fruktgård — bilde 5"></figure>
             <figure class="strip-ss__slide strip-ss__slide--video project__figure" style="position:relative;background:#e8ebf2;"><video src="./assets/Export_Video_2026-03-03.mp4" autoplay muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video></figure>
             <figure class="strip-ss__slide project__figure" style="cursor:zoom-in"><img loading="lazy" decoding="async" draggable="false" src="./assets/sylt.webp" alt="Reina Fruktgård — sylteøl"></figure>
-            <figure class="strip-ss__slide project__figure" style="cursor:zoom-in"><img loading="lazy" decoding="async" draggable="false" src="./assets/reinafarget.webp" alt="Reina Fruktgård — fargebilde"></figure>
             <figure class="strip-ss__slide project__figure" style="cursor:zoom-in; background:#f5f3ef;"><img loading="lazy" decoding="async" draggable="false" src="./assets/reinafruktgaardis.webp" alt="Reina Fruktgård — bilde 1"></figure>
           </div>
         </div>
@@ -362,9 +363,12 @@
         return btn;
       });
       function updateDots() { dots.forEach((d, i) => d.classList.toggle("is-active", i === current)); }
+      // Dots map evenly onto the whole scroll range, so every dot is reachable
+      // (several slides are visible at once, so the last ones can never scroll to the left edge).
+      function maxScroll() { return Math.max(0, viewport.scrollWidth - viewport.clientWidth); }
       function scrollTo(n) {
         current = (n + N) % N;
-        viewport.scrollTo({ left: slides[current].offsetLeft, behavior: "smooth" });
+        viewport.scrollTo({ left: N > 1 ? maxScroll() * current / (N - 1) : 0, behavior: "smooth" });
         updateDots();
       }
       document.getElementById("stripNext")?.addEventListener("click", () => scrollTo(current + 1));
@@ -376,12 +380,8 @@
       viewport.addEventListener("mousemove", e => { if (!dragging) return; e.preventDefault(); if (Math.abs(e.pageX - viewport.offsetLeft - startX) > 4) didDrag = true; viewport.scrollLeft = scrollLeft - (e.pageX - viewport.offsetLeft - startX); });
       viewport.addEventListener("click", e => { if (didDrag) { e.stopPropagation(); didDrag = false; } });
       viewport.addEventListener("scroll", () => {
-        let closest = 0, closestDist = Infinity;
-        slides.forEach((s, i) => {
-          const dist = Math.abs(s.offsetLeft - viewport.scrollLeft);
-          if (dist < closestDist) { closestDist = dist; closest = i; }
-        });
-        current = closest;
+        const max = maxScroll();
+        current = max > 0 ? Math.round((viewport.scrollLeft / max) * (N - 1)) : 0;
         updateDots();
       }, { passive: true });
     })();
