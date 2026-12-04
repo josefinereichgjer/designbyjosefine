@@ -253,6 +253,20 @@
     .tn-persona-pair img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: top center; border-radius: 50%; }
     .tn-persona-pair figcaption { margin-top: 12px; font-family: var(--tn-sans); font-size: var(--t-meta); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--tn-ink-faint); }
 
+    /* Persona cards: photo + name, their own words, then goal / frustration / scenario from the report */
+    .tn-personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin: var(--fig-gap) 0 0; }
+    .tn-persona { border-top: 1px solid var(--tn-hairline); padding-top: clamp(22px, 2.6vw, 32px); }
+    .tn-persona__head { display: flex; align-items: center; gap: 18px; }
+    .tn-persona__head img { width: clamp(72px, 7vw, 96px); aspect-ratio: 1/1; object-fit: cover; object-position: top center; border-radius: 50%; flex: none; }
+    .tn-persona__name { font-family: var(--tn-serif); font-weight: 400; font-size: var(--t-display-m); line-height: 1.15; color: var(--tn-ink); margin: 0; }
+    .tn-persona__role { font-family: var(--tn-sans); font-size: var(--t-meta); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--tn-ink-faint); margin: 6px 0 0; }
+    .tn-persona__quote { font-family: var(--tn-serif); font-style: italic; font-size: var(--t-lead); line-height: 1.45; color: var(--tn-ink); margin: 22px 0 0; padding-left: 16px; border-left: 2px solid var(--tn-accent-gold); }
+    .tn-persona__facts { margin: 22px 0 0; }
+    .tn-persona__facts dt { font-family: var(--tn-sans); font-size: var(--t-meta); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--tn-accent-text); margin: 16px 0 4px; }
+    .tn-persona__facts dt:first-child { margin-top: 0; }
+    .tn-persona__facts dd { font-family: var(--tn-sans); font-size: var(--t-body); line-height: 1.6; color: var(--tn-ink-muted); margin: 0; }
+    @media (max-width: 760px) { .tn-personas { grid-template-columns: 1fr; gap: 36px; } }
+
     /* Visual-elements showcase — single-slide carousel of the food photography
        used across the training modules, one image at a time in a rounded frame. */
     .tn-showcase { position: relative; max-width: 360px; margin: 0 auto; }
@@ -335,7 +349,7 @@
     }
 
     /* Quote: clean photo with the pull-quote beside it (desktop) or under it (mobile) — no text on the image */
-    .tn-quote { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin: var(--fig-gap) 0 0; }
+    .tn-quote { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin: clamp(56px, 7vw, 112px) 0 clamp(40px, 5vw, 80px); }
     .tn-quote__photo { margin: 0; }
     .tn-quote__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
     .tn-quote__text { margin: 0; padding-left: clamp(18px, 2vw, 28px); border-left: 2px solid var(--tn-accent-gold); }
@@ -563,7 +577,6 @@
     <!-- Hidden accordion — data source for drawer -->
     <div id="accordion" style="display:none;">
       <div class="accordion__item"><button class="accordion__trigger" type="button" aria-expanded="false"><span class="accordion__title">Prototype</span><span class="accordion__icon"></span></button><div class="accordion__panel"><div class="accordion__panel-inner"><p class="bg__body">Utforsk den interaktive Figma-prototypen – mobil eller iPad.</p><a class="accordion__link" href="https://www.figma.com/proto/SwPTqrNk3YUqrM2xNAKrhO/Tj%C3%B8nn%C3%A5s?node-id=370-654&t=gURyvsCsv2Xut1a-1" target="_blank" rel="noopener">Mobil-prototype (Figma)</a><a class="accordion__link" href="https://www.figma.com/proto/SIwHbrWgze8kbEIWvYqJug/Tj%C3%B8nn%C3%A5smain?node-id=357-92&t=WdrI0DT0DpxmhxMO-1" target="_blank" rel="noopener">iPad-prototype (Figma)</a></div></div></div>
-      <div class="accordion__item"><button class="accordion__trigger" type="button" aria-expanded="false"><span class="accordion__title">Rapport</span><span class="accordion__icon"></span></button><div class="accordion__panel"><div class="accordion__panel-inner"><a class="accordion__link" href="./assets/norvald/Endelig-rapport-informasjonsarkitektur.pdf" target="_blank" rel="noopener">Åpne rapport</a></div></div></div>
       <div class="accordion__item"><button class="accordion__trigger" type="button" aria-expanded="false"><span class="accordion__title">Intervju</span><span class="accordion__icon"></span></button><div class="accordion__panel"><div class="accordion__panel-inner"><a class="accordion__link" href="./assets/norvald/Intervju.pdf" target="_blank" rel="noopener">Åpne intervjuguide</a></div></div></div>
       <div class="accordion__item"><button class="accordion__trigger" type="button" aria-expanded="false"><span class="accordion__title">Sitemap</span><span class="accordion__icon"></span></button><div class="accordion__panel"><div class="accordion__panel-inner"><a class="accordion__link" href="./assets/norvald/sitemap.pdf" target="_blank" rel="noopener">Åpne sitemap</a></div></div></div>
       <div class="accordion__item"><button class="accordion__trigger" type="button" aria-expanded="false"><span class="accordion__title">Designmanual</span><span class="accordion__icon"></span></button><div class="accordion__panel"><div class="accordion__panel-inner"><a class="accordion__link" href="./assets/norvald/Designmanual.pdf" target="_blank" rel="noopener">Åpne designmanual</a></div></div></div>
@@ -701,23 +714,44 @@
           <section class="tn-stmt">
             <div class="tn-stmt__inner">
               <p class="tn-stmt__eyebrow">PERSONAS</p>
-              <div class="tn-stmt__row tn-stmt__row--split">
-                <div>
-                  <h2 class="tn-stmt__heading">Hvorfor disse to scenarioene?</h2>
-                  <div class="tn-stmt__prose">
-                    <p>Kari og Eirik ble valgt fordi de dekket prosjektets to viktigste behov: oversikt over vakter og tilgjengelig opplæring.</p>
-                  </div>
+              <div class="tn-stmt__row">
+                <h2 class="tn-stmt__heading">Hvorfor disse to scenarioene?</h2>
+                <div class="tn-stmt__prose">
+                  <p class="tn-stmt__lead">Kari og Eirik ble valgt fordi de dekket prosjektets to viktigste behov: oversikt over vakter og tilgjengelig opplæring.</p>
+                  <p>Vi laget fem personas basert på intervjuet: en leder, to ansatte og to kunder. Kundene og lederen ga viktig kontekst, men det var de ansatte som merket problemene med spredte systemer mest i hverdagen.</p>
                 </div>
-                <div class="tn-persona-pair">
-                  <figure>
-                    <img src="./assets/norvald/persona-kari.webp" alt="Kari, erfaren ansatt-persona" loading="lazy" decoding="async">
-                    <figcaption>Kari, erfaren ansatt</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="./assets/norvald/persona-eirik.webp" alt="Eirik, nyansatt-persona" loading="lazy" decoding="async">
-                    <figcaption>Eirik, nyansatt</figcaption>
-                  </figure>
-                </div>
+              </div>
+              <div class="tn-personas">
+                <article class="tn-persona">
+                  <header class="tn-persona__head">
+                    <img src="./assets/norvald/persona-kari.webp" alt="" loading="lazy" decoding="async">
+                    <div>
+                      <h3 class="tn-persona__name">Kari Hansen, 38</h3>
+                      <p class="tn-persona__role">Erfaren ansatt · Tjønnås</p>
+                    </div>
+                  </header>
+                  <blockquote class="tn-persona__quote">«Det beste er når alt går som det skal, og jeg kan fokusere på kundene.»</blockquote>
+                  <dl class="tn-persona__facts">
+                    <dt>Mål</dt><dd>Full oversikt over vaktplan, beskjeder og ukemål, uten å lete i lange chat-tråder.</dd>
+                    <dt>Frustrasjon</dt><dd>Viktig informasjon forsvinner i Messenger og Apple Notater, og oppdaterte rutiner er vanskelige å finne.</dd>
+                    <dt>Scenario</dt><dd>Kari må planlegge ferien før jul, men er ikke på jobb før neste uke og kan ikke sjekke den fysiske vaktplanen hjemmefra.</dd>
+                  </dl>
+                </article>
+                <article class="tn-persona">
+                  <header class="tn-persona__head">
+                    <img src="./assets/norvald/persona-eirik.webp" alt="" loading="lazy" decoding="async">
+                    <div>
+                      <h3 class="tn-persona__name">Eirik Lunde, 19</h3>
+                      <p class="tn-persona__role">Nyansatt · Norvald Café</p>
+                    </div>
+                  </header>
+                  <blockquote class="tn-persona__quote">«Jeg lærer best når jeg kan se, prøve og gå tilbake for å repetere.»</blockquote>
+                  <dl class="tn-persona__facts">
+                    <dt>Mål</dt><dd>Forstå rutiner og produkter raskt, og lære i eget tempo, helst på mobilen.</dd>
+                    <dt>Frustrasjon</dt><dd>Muntlig opplæring uten struktur, og han må stadig spørre kollegaer om hjelp.</dd>
+                    <dt>Scenario</dt><dd>Eirik har sin første åpningsvakt i morgen, men husker ikke alt fra opplæringen.</dd>
+                  </dl>
+                </article>
               </div>
             </div>
           </section>

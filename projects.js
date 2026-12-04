@@ -59,10 +59,6 @@ window.PROJECTS = [
         ]
       },
       {
-        heading: "Rapport",
-        link: { label: "Åpne rapport", src: "./assets/norvald/Endelig-rapport-informasjonsarkitektur.pdf", plain: true }
-      },
-      {
         heading: "Intervju",
         link: { label: "Åpne intervjuguide", src: "./assets/norvald/Intervju.pdf", plain: true }
       },
