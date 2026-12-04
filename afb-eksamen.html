@@ -5,8 +5,8 @@
   <script src="./ink-transition.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="format-detection" content="telephone=no">
-  <title>AFB eksamen og flashcards — Josefine RG</title>
-  <meta name="description" content="AFB eksamen og flashcards: en gratis øvingsplattform for nasjonal eksamen i anatomi, fysiologi og biokjemi, med flashcards, tidligere NOKUT-eksamener og automatisk retting." />
+  <title>AFB-øving — Josefine RG</title>
+  <meta name="description" content="AFB-øving: Fra 22 spredte eksamens-PDF-er til én gratis øvingsplattform for sykepleiestudenter." />
   <link rel="preload" href="./assets/fonts/inclusive-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=45" />
   <script>document.documentElement.classList.add('afb-js');</script>
@@ -124,39 +124,72 @@
     .afb-btn svg { flex: none; }
     .afb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* Hero marquee — Framer-style endless ticker of browser windows drifting right to left.
-       Full-bleed, faded edges, staggered heights, slows on hover, nudged by scroll velocity. */
-    .afb-mq {
-      position: relative;
-      width: 100vw;
-      margin: clamp(20px, 3vw, 40px) 0 0;
-      flex: none;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-              mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    /* Hero image — full content width, sharp edges */
+    .afb-hero__media { width: 100%; max-width: 1280px; margin: clamp(32px, 4vw, 56px) 0 0; }
+    .afb-hero__media img, .afb-fig img, .afb-feature__media img, .afb-test__media img, .afb-gallery img { display: block; width: 100%; height: auto; }
+
+    /* Key figures — one row on desktop, 2 × 2 on mobile */
+    .afb-stats { padding: calc(var(--section-y) * 0.7) var(--pad-x) 0; }
+    .afb-stats__list { list-style: none; margin: 0 auto; padding: 0; max-width: 1120px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--col-gap); }
+    .afb-stats__item { border-top: 2px solid var(--afb-red); padding-top: 16px; }
+    .afb-stats__num { display: block; font-family: var(--afb-sans); font-weight: 600; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; color: var(--afb-ink); }
+    .afb-stats__label { display: block; margin-top: 10px; font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.4; color: var(--afb-ink-muted); }
+    @media (max-width: 700px) {
+      .afb-stats__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+      .afb-stats__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
     }
-    .afb-mq__track { display: flex; width: max-content; will-change: transform; padding: 24px 0 72px; }
-    .afb-mq__set { display: flex; align-items: flex-start; gap: clamp(20px, 2.6vw, 40px); padding-right: clamp(20px, 2.6vw, 40px); margin: 0; list-style: none; }
-    .afb-mq__item {
-      flex: none;
-      width: clamp(260px, 36vw, 560px);
-      transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+    .afb-fig { margin: calc(var(--fig-gap) * 1.2) auto 0; max-width: 1280px; }
+    .afb-fig .afb-caption { max-width: 1120px; }
+
+    /* Feature rows — folder card and screenshot side by side, alternating; stacked on mobile */
+    /* Wider than the text column so the screenshots get room: up to 1440px, centred on the page */
+    .afb-features, .afb-gallery { --wide: min(1440px, calc(100vw - 2 * var(--pad-x))); width: var(--wide); margin-left: calc((100% - var(--wide)) / 2) !important; margin-right: calc((100% - var(--wide)) / 2) !important; }
+    .afb-features { list-style: none; margin: calc(var(--fig-gap) * 1.8) 0 0; padding: 0; display: grid; gap: clamp(56px, 7vw, 104px); }
+    .afb-feature { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: var(--col-gap); align-items: center; }
+    .afb-feature:nth-child(even) { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); }
+    .afb-feature:nth-child(even) .afb-modes__item { order: 2; }
+    .afb-feature__media { margin: 0; min-width: 0; }
+    /* Eksamen: laptop and phone side by side at the same height, one caption under both */
+    /* The pink margins between the devices are trimmed (laptop's right edge, phone's left edge) so they sit closer.
+       Column widths follow the trimmed aspect ratios, so both end up exactly the same height. */
+    .afb-pair { display: grid; grid-template-columns: minmax(0, 1527fr) minmax(0, 490fr); gap: 0; }
+    .afb-pair picture { display: block; min-width: 0; }
+    .afb-pair img { width: 100%; height: auto; object-fit: cover; }
+    .afb-pair picture:first-child img { aspect-ratio: 2290 / 1500; object-position: 0 50%; }
+    .afb-pair picture + picture img { aspect-ratio: 623 / 1271; object-position: 100% 50%; }
+    .afb-feature__media > .afb-caption { margin: 14px 0 0; }
+    @media (max-width: 600px) {
+      .afb-pair { grid-template-columns: 1fr; gap: 12px; }
+      .afb-pair picture + picture { max-width: 220px; }
+      .afb-pair picture:first-child img, .afb-pair picture + picture img { aspect-ratio: auto; }
     }
-    .afb-mq__item:nth-child(even) { margin-top: clamp(24px, 3.5vw, 56px); }
-    .afb-mq__item img {
-      display: block; width: 100%; height: auto;
-      filter: drop-shadow(0 16px 32px rgba(30, 20, 21, .15));
-      user-select: none; -webkit-user-drag: none;
+    @media (max-width: 900px) {
+      .afb-feature, .afb-feature:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+      .afb-feature:nth-child(even) .afb-modes__item { order: 0; }
     }
-    .afb-mq__item:hover { transform: translateY(-10px) scale(1.03); }
-    /* Entrance: the ticker rises in once on load */
-    .afb-mq { animation: afb-mq-in 1.2s cubic-bezier(.2, .8, .2, 1) both .15s; }
-    @keyframes afb-mq-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      .afb-mq { animation: none; overflow-x: auto; }
-      .afb-mq__set[aria-hidden="true"] { display: none; }
-      .afb-mq__item { transition: none; }
-    }
+
+    /* "Testet og forbedret" — three Problem → Endring → Hvorfor cards */
+    .afb-test__grid { list-style: none; margin: calc(var(--fig-gap) * 1.2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .afb-test__card { display: flex; flex-direction: column; background: #FAFAFA; border: 1px solid var(--afb-hairline); }
+    .afb-test__media { margin: 0; }
+    .afb-test__body { padding: clamp(20px, 2.4vw, 28px); }
+    .afb-test__title { font-family: var(--afb-serif); font-weight: 400; font-size: var(--t-display-m); line-height: 1.15; color: var(--afb-ink); margin: 0 0 16px; text-wrap: balance; }
+    .afb-test__steps { margin: 0; }
+    .afb-test__steps dt { font-family: var(--afb-sans); font-size: var(--t-meta); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--afb-red); margin: 16px 0 4px; }
+    .afb-test__steps dt:first-child { margin-top: 0; }
+    .afb-test__steps dd { font-family: var(--afb-sans); font-size: clamp(1rem, 1.15vw, 1.0625rem); line-height: 1.6; color: #3A2F30; margin: 0; }
+    .afb-test__note { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.6; color: var(--afb-ink-muted); margin: calc(var(--fig-gap) * 0.8) 0 0; max-width: 62ch; }
+    @media (max-width: 800px) { .afb-test__grid { grid-template-columns: 1fr; } }
+
+    /* Gallery — two columns, a "why" caption under each */
+    .afb-gallery { list-style: none; margin: calc(var(--fig-gap) * 1.2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) var(--col-gap); }
+    .afb-gallery figure { margin: 0; }
+    .afb-gallery img { filter: drop-shadow(0 12px 24px rgba(30, 20, 21, .12)); }
+    .afb-gallery .afb-caption { margin: 16px 0 0; }
+    @media (max-width: 760px) { .afb-gallery { grid-template-columns: 1fr; } }
+
+    .afb-summary__row dd.afb-summary__dd--text { font-weight: 400; color: #3A2F30; }
+    .afb-btn--end { margin-top: 8px; }
 
     /* Shared figure caption — bold lead sentence, muted remainder, readable width */
     .afb-caption {
@@ -202,8 +235,7 @@
       .afb-stmt__row { grid-template-columns: 1fr; gap: 16px; }
     }
 
-    /* The four practice modes */
-    .afb-modes { list-style: none; margin: calc(var(--fig-gap) * 1.8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    /* The four practice modes — folder cards */
     /* Each mode is a folder: a cream tab (styled like the active tab on the AFB site) on a red folder body */
     .afb-modes__item { display: flex; flex-direction: column; min-width: 0; }
     .afb-modes__tab {
@@ -235,14 +267,13 @@
       color: inherit;
       transition: background-size 1.1s cubic-bezier(.6, 0, .3, 1) var(--d, 0s), color .3s ease calc(var(--d, 0s) + .45s);
     }
-    .afb-js .afb-modes.is-marked .afb-modes__body mark { background-size: 100% 100%; color: var(--afb-ink); }
+    .afb-js .afb-modes__item.is-marked .afb-modes__body mark { background-size: 100% 100%; color: var(--afb-ink); }
     @media (prefers-reduced-motion: reduce) {
       .afb-js .afb-modes__body mark { transition: none; background-size: 100% 100%; color: var(--afb-ink); }
     }
-    @media (max-width: 640px) { .afb-modes { grid-template-columns: 1fr; } }
 
     /* Screen recording — full content width, native controls (it has sound, so no autoplay) */
-    .afb-video { margin: calc(var(--fig-gap) * 2) auto 0; max-width: 1000px; }
+    .afb-video { margin: 0 auto; max-width: 1000px; }
     .afb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #F6F4F1; border: 0; outline: none; }
     .afb-video video:focus-visible { outline: 2px solid var(--afb-ink); outline-offset: 4px; }
     .afb-video .afb-caption { margin-left: 0; }
@@ -280,53 +311,31 @@
       <div class="afb-ill afb-ill--left" aria-hidden="true" data-parallax="0.12"><img src="./assets/afb/illustrasjoner/skjelett.webp" width="572" height="874" alt="" decoding="async"></div>
       <div class="afb-ill afb-ill--right" aria-hidden="true" data-parallax="0.2"><img src="./assets/afb/illustrasjoner/nyrer-og-urinveier.webp" width="900" height="731" alt="" decoding="async"></div>
       <p class="afb-hero__eyebrow">Konsept · UX/UI · Utvikling</p>
-      <h1 class="afb-hero__title">AFB eksamen og flashcards</h1>
-      <p class="afb-hero__tagline">Øvingsplattform for nasjonal eksamen i anatomi, fysiologi og biokjemi</p>
+      <h1 class="afb-hero__title">AFB-øving</h1>
+      <p class="afb-hero__tagline">Fra 22 spredte eksamens-PDF-er til én gratis øvingsplattform for sykepleiestudenter</p>
       <a class="afb-btn" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
         Besøk nettsiden
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="afb-sr">(åpnes i ny fane)</span>
       </a>
-      <div class="afb-mq" id="afbMarquee">
-        <div class="afb-mq__track" id="afbMqTrack">
-          <ul class="afb-mq__set" aria-label="Skjermbilder fra AFB eksamen og flashcards">
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/01-flashcards-kapittelvalg.webp" srcset="./assets/afb/vinduer/01-flashcards-kapittelvalg-600.webp 600w, ./assets/afb/vinduer/01-flashcards-kapittelvalg.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Flashcards-fanen med nedtrekksmenyen for å velge kapittel åpen." loading="eager" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/02-flashcard-forside.webp" srcset="./assets/afb/vinduer/02-flashcard-forside-600.webp 600w, ./assets/afb/vinduer/02-flashcard-forside.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Et flashcard med spørsmålet «Hvorfor er sinusknuten pacemakeren?»." loading="eager" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/03-flashcard-utvidet-forklaring.webp" srcset="./assets/afb/vinduer/03-flashcard-utvidet-forklaring-600.webp 600w, ./assets/afb/vinduer/03-flashcard-utvidet-forklaring.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Baksiden av et flashcard med kort svar og utvidet forklaring om kjemotakse og diapedese." loading="eager" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/04-flashcard-med-figur.webp" srcset="./assets/afb/vinduer/04-flashcard-med-figur-600.webp 600w, ./assets/afb/vinduer/04-flashcard-med-figur.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Baksiden av et flashcard om interferon med en illustrasjon." loading="eager" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/05-lag-eget-kort.webp" srcset="./assets/afb/vinduer/05-lag-eget-kort-600.webp 600w, ./assets/afb/vinduer/05-lag-eget-kort.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Dialogen «Nytt flashcard» med felt for kapittel, forside og bakside." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/06-mine-kort.webp" srcset="./assets/afb/vinduer/06-mine-kort-600.webp 600w, ./assets/afb/vinduer/06-mine-kort.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Et selvlaget flashcard under filteret «Mine kort»." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/07-eksamen.webp" srcset="./assets/afb/vinduer/07-eksamen-600.webp 600w, ./assets/afb/vinduer/07-eksamen.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Eksamensfanen med en flervalgsoppgave om barriereforsvaret." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/08-eksamen-figuroppgave.webp" srcset="./assets/afb/vinduer/08-eksamen-figuroppgave-600.webp 600w, ./assets/afb/vinduer/08-eksamen-figuroppgave.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="En eksamensoppgave med en graf over trykkendringer gjennom hjertesyklusen." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/09-eksamen-fasit.webp" srcset="./assets/afb/vinduer/09-eksamen-fasit-600.webp 600w, ./assets/afb/vinduer/09-eksamen-fasit.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="En figuroppgave om fordøyelsessystemet med fasit." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/10-skriv-svaret-tema.webp" srcset="./assets/afb/vinduer/10-skriv-svaret-tema-600.webp 600w, ./assets/afb/vinduer/10-skriv-svaret-tema.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Oppstartsskjermen for «Skriv svaret» med valg av tema og antall spørsmål." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/11-skriv-svaret-oppgave.webp" srcset="./assets/afb/vinduer/11-skriv-svaret-oppgave-600.webp 600w, ./assets/afb/vinduer/11-skriv-svaret-oppgave.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="En «Skriv svaret»-oppgave om hjertets ledningssystem med svarfelt." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/12-skriv-svaret-definisjon.webp" srcset="./assets/afb/vinduer/12-skriv-svaret-definisjon-600.webp 600w, ./assets/afb/vinduer/12-skriv-svaret-definisjon.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Et rettet svar på «Hva er et antistoff?» merket som riktig." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/13-skriv-svaret-figur.webp" srcset="./assets/afb/vinduer/13-skriv-svaret-figur-600.webp 600w, ./assets/afb/vinduer/13-skriv-svaret-figur.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="En figuroppgave der man skal navngi struktur nummer 9 på hjertet." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/14-skriv-svaret-utfylling.webp" srcset="./assets/afb/vinduer/14-skriv-svaret-utfylling-600.webp 600w, ./assets/afb/vinduer/14-skriv-svaret-utfylling.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="En fyll-inn-oppgave om T-hjelpecellene med riktige svar markert i grønt." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/15-skriv-svaret-resultat.webp" srcset="./assets/afb/vinduer/15-skriv-svaret-resultat-600.webp 600w, ./assets/afb/vinduer/15-skriv-svaret-resultat.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Resultatskjermen med 3 av 4 riktige og fordeling per tema." loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/16-statistikk.webp" srcset="./assets/afb/vinduer/16-statistikk-600.webp 600w, ./assets/afb/vinduer/16-statistikk.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="Statistikkfanen med total fremgang og temaer man bør øve mer på." loading="lazy" decoding="async" draggable="false"></li>
-          </ul>
-          <ul class="afb-mq__set" aria-hidden="true">
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/01-flashcards-kapittelvalg.webp" srcset="./assets/afb/vinduer/01-flashcards-kapittelvalg-600.webp 600w, ./assets/afb/vinduer/01-flashcards-kapittelvalg.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/02-flashcard-forside.webp" srcset="./assets/afb/vinduer/02-flashcard-forside-600.webp 600w, ./assets/afb/vinduer/02-flashcard-forside.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/03-flashcard-utvidet-forklaring.webp" srcset="./assets/afb/vinduer/03-flashcard-utvidet-forklaring-600.webp 600w, ./assets/afb/vinduer/03-flashcard-utvidet-forklaring.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/04-flashcard-med-figur.webp" srcset="./assets/afb/vinduer/04-flashcard-med-figur-600.webp 600w, ./assets/afb/vinduer/04-flashcard-med-figur.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/05-lag-eget-kort.webp" srcset="./assets/afb/vinduer/05-lag-eget-kort-600.webp 600w, ./assets/afb/vinduer/05-lag-eget-kort.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/06-mine-kort.webp" srcset="./assets/afb/vinduer/06-mine-kort-600.webp 600w, ./assets/afb/vinduer/06-mine-kort.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/07-eksamen.webp" srcset="./assets/afb/vinduer/07-eksamen-600.webp 600w, ./assets/afb/vinduer/07-eksamen.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/08-eksamen-figuroppgave.webp" srcset="./assets/afb/vinduer/08-eksamen-figuroppgave-600.webp 600w, ./assets/afb/vinduer/08-eksamen-figuroppgave.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/09-eksamen-fasit.webp" srcset="./assets/afb/vinduer/09-eksamen-fasit-600.webp 600w, ./assets/afb/vinduer/09-eksamen-fasit.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/10-skriv-svaret-tema.webp" srcset="./assets/afb/vinduer/10-skriv-svaret-tema-600.webp 600w, ./assets/afb/vinduer/10-skriv-svaret-tema.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/11-skriv-svaret-oppgave.webp" srcset="./assets/afb/vinduer/11-skriv-svaret-oppgave-600.webp 600w, ./assets/afb/vinduer/11-skriv-svaret-oppgave.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/12-skriv-svaret-definisjon.webp" srcset="./assets/afb/vinduer/12-skriv-svaret-definisjon-600.webp 600w, ./assets/afb/vinduer/12-skriv-svaret-definisjon.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/13-skriv-svaret-figur.webp" srcset="./assets/afb/vinduer/13-skriv-svaret-figur-600.webp 600w, ./assets/afb/vinduer/13-skriv-svaret-figur.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/14-skriv-svaret-utfylling.webp" srcset="./assets/afb/vinduer/14-skriv-svaret-utfylling-600.webp 600w, ./assets/afb/vinduer/14-skriv-svaret-utfylling.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/15-skriv-svaret-resultat.webp" srcset="./assets/afb/vinduer/15-skriv-svaret-resultat-600.webp 600w, ./assets/afb/vinduer/15-skriv-svaret-resultat.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-            <li class="afb-mq__item"><img src="./assets/afb/vinduer/16-statistikk.webp" srcset="./assets/afb/vinduer/16-statistikk-600.webp 600w, ./assets/afb/vinduer/16-statistikk.webp 1100w" sizes="(max-width: 720px) 260px, 36vw" width="1100" height="651" alt="" loading="lazy" decoding="async" draggable="false"></li>
-          </ul>
-        </div>
+      <div class="afb-hero__media">
+        <picture><source type="image/webp" srcset="./assets/afb/hero_kombo_flashcard-1000.webp 1000w, ./assets/afb/hero_kombo_flashcard.webp 2000w" sizes="(max-width: 1280px) 100vw, 1280px"><img src="./assets/afb/hero_kombo_flashcard.png" width="2000" height="1250" alt="AFB-øving på laptop og mobil: et flashcard om immunforsvaret og svaret på et kort om hjerteveggen." fetchpriority="high" decoding="async"></picture>
       </div>
+    </section>
+
+    <section class="afb-stats" aria-label="Nøkkeltall">
+      <ul class="afb-stats__list">
+        <!-- Legg inn antall fra Firebase → Authentication → Users og fjern kommentaren:
+        <li class="afb-stats__item"><span class="afb-stats__num">XXX</span><span class="afb-stats__label">registrerte brukere</span></li>
+        -->
+        <li class="afb-stats__item"><span class="afb-stats__num">1&nbsp;100+</span><span class="afb-stats__label">flashcards</span></li>
+        <li class="afb-stats__item"><span class="afb-stats__num">600+</span><span class="afb-stats__label">oppgaver med automatisk retting</span></li>
+        <li class="afb-stats__item"><span class="afb-stats__num">22</span><span class="afb-stats__label">tidligere NOKUT-eksamener</span></li>
+      </ul>
+      <figure class="afb-fig">
+        <picture><source type="image/webp" srcset="./assets/afb/tre_mobiler_rod-1000.webp 1000w, ./assets/afb/tre_mobiler_rod.webp 2000w" sizes="(max-width: 1280px) 100vw, 1280px"><img src="./assets/afb/tre_mobiler_rod.png" width="2000" height="1250" alt="Tre mobiler på rød bakgrunn som viser et flashcard, eksamensmodus og en fyll-inn-oppgave." loading="lazy" decoding="async"></picture>
+        <figcaption class="afb-caption">Bygget mobil-først: de fleste øver på telefonen, på bussen eller i pausen.</figcaption>
+      </figure>
     </section>
 
     <section class="afb-summary">
@@ -339,12 +348,16 @@
         <div class="afb-summary__card afb-summary__card--meta">
           <dl class="afb-summary__meta">
             <div class="afb-summary__row">
-              <dt>Rolle</dt>
-              <dd>Konsept, innhold, UX/UI-design og utvikling</dd>
+              <dt>Min rolle</dt>
+              <dd>Konsept, innholdsarbeid, UX/UI-design, brukertesting og prioritering</dd>
             </div>
             <div class="afb-summary__row">
               <dt>Verktøy</dt>
-              <dd>HTML, CSS, JavaScript, Firebase, GitHub Pages, Notion, Claude (AI-assistanse)</dd>
+              <dd>HTML, CSS, JavaScript, Firebase, GitHub Pages, Notion</dd>
+            </div>
+            <div class="afb-summary__row">
+              <dt>AI</dt>
+              <dd class="afb-summary__dd--text">Jeg brukte Claude som kodeassistent og til å strukturere innhold. Alle valg om konsept, design, innhold og prioritering tok jeg selv, basert på tilbakemeldinger fra brukerne.</dd>
             </div>
             <div class="afb-summary__row">
               <dt>År</dt>
@@ -368,34 +381,105 @@
               <p class="afb-stmt__lead afb-stmt__lead--split">Gratis øvingsside som bygger på NOKUTs læringsutbytte og 22 tidligere eksamener. Øv med flashcards, gamle eksamensoppgaver og oppgaver der du skriver svaret selv, og se hvilke tema du må jobbe mer med.</p>
             </div>
           </div>
-          <ul class="afb-modes">
-            <li class="afb-modes__item">
-              <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3"/></svg></span>Flashcards</h3>
-              <div class="afb-modes__panel">
-                <p class="afb-modes__body">Over 1100 kort <mark>sortert etter kapittel</mark>. Kortene man sliter med, kommer oftere igjen (<mark>spaced repetition</mark>).</p>
+          <ul class="afb-features">
+            <li class="afb-feature">
+              <div class="afb-modes__item">
+                <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3"/></svg></span>Flashcards</h3>
+                <div class="afb-modes__panel">
+                  <p class="afb-modes__body">Over 1100 kort <mark>sortert etter kapittel</mark>. Kortene man sliter med, kommer oftere igjen (<mark>spaced repetition</mark>).</p>
+                </div>
+              </div>
+              <figure class="afb-feature__media">
+                <picture><source type="image/webp" srcset="./assets/afb/galleri_1_flashcard-1000.webp 1000w, ./assets/afb/galleri_1_flashcard.webp 2000w" sizes="(max-width: 900px) 100vw, 1000px"><img src="./assets/afb/galleri_1_flashcard.png" width="2000" height="1162" alt="Flashcard-visningen i nettleseren med spørsmålet «Hva er immunforsvarets tre hovedoppgaver?» og knappen Snu." loading="lazy" decoding="async"></picture>
+              </figure>
+            </li>
+            <li class="afb-feature">
+              <div class="afb-modes__item">
+                <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 13l2 2 4-4"/></svg></span>Eksamen</h3>
+                <div class="afb-modes__panel">
+                  <p class="afb-modes__body"><mark>Tidligere interaktive NOKUT-eksamener</mark> fra 2016–2026 med fasit og forklaring, også figuroppgaver. Kan tas som en hel eksamen på tid.</p>
+                </div>
+              </div>
+              <figure class="afb-feature__media">
+                <div class="afb-pair">
+                  <picture><source type="image/webp" srcset="./assets/afb/laptop_eksamen-1000.webp 1000w, ./assets/afb/laptop_eksamen.webp 2000w" sizes="(max-width: 900px) 100vw, 1000px"><img src="./assets/afb/laptop_eksamen.png" width="2000" height="1250" alt="Eksamensfanen på laptop med NOKUT desember 2018 valgt og en oppgave der organeller skal kobles til funksjonen sin." loading="lazy" decoding="async"></picture>
+                  <picture><source type="image/webp" srcset="./assets/afb/mobil_eksamensmodus_utsnitt.webp" sizes="(max-width: 600px) 220px, 260px"><img src="./assets/afb/mobil_eksamensmodus_utsnitt.png" width="663" height="1271" alt="Eksamensmodus på mobil med valg av tid fra 1 til 4 timer og knappen Start eksamen." loading="lazy" decoding="async"></picture>
+                </div>
+                <figcaption class="afb-caption">Eksamensmodus med tidtaker: svarene skjules til du leverer, akkurat som på ekte eksamen.</figcaption>
+              </figure>
+            </li>
+            <li class="afb-feature">
+              <div class="afb-modes__item">
+                <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></span>Skriv svaret</h3>
+                <div class="afb-modes__panel">
+                  <p class="afb-modes__body">Over 600 spørsmål der man <mark>skriver svaret selv og får det rettet automatisk</mark>, inkludert figurer og fyll-inn-oppgaver.</p>
+                </div>
+              </div>
+              <figure class="afb-feature__media">
+                <picture><source type="image/webp" srcset="./assets/afb/kombo_skriv_svaret-1000.webp 1000w, ./assets/afb/kombo_skriv_svaret.webp 2000w" sizes="(max-width: 900px) 100vw, 1000px"><img src="./assets/afb/kombo_skriv_svaret.png" width="2000" height="1250" alt="«Skriv svaret» på laptop med valg av tema og antall spørsmål, og en fyll-inn-oppgave om blodglukose på mobil." loading="lazy" decoding="async"></picture>
+              </figure>
+            </li>
+            <li class="afb-feature">
+              <div class="afb-modes__item">
+                <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Statistikk</h3>
+                <div class="afb-modes__panel">
+                  <p class="afb-modes__body">Viser hva man kan, og hva man <mark>bør øve mer på</mark>.</p>
+                  <p class="afb-modes__body afb-modes__body--extra">Brukere kan lage konto, få fremgangen lagret og lage sine egne flashcards.</p>
+                </div>
+              </div>
+              <figure class="afb-feature__media">
+                <picture><source type="image/webp" srcset="./assets/afb/kombo_statistikk-1000.webp 1000w, ./assets/afb/kombo_statistikk.webp 2000w" sizes="(max-width: 900px) 100vw, 1000px"><img src="./assets/afb/kombo_statistikk.png" width="2000" height="1250" alt="Statistikkfanen på laptop med 43 % samlet fremgang og kapitler man bør øve mest på, og et rettet svar på mobil." loading="lazy" decoding="async"></picture>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Brukertesting</p>
+          <h2 class="afb-stmt__heading">Testet og forbedret sammen med medstudenter</h2>
+          <ul class="afb-test__grid">
+            <li class="afb-test__card">
+              <figure class="afb-test__media"><picture><source type="image/webp" srcset="./assets/afb/mobil_fyll_inn-1000.webp 1000w, ./assets/afb/mobil_fyll_inn.webp 1500w" sizes="(max-width: 800px) 100vw, 360px"><img src="./assets/afb/mobil_fyll_inn.png" width="1500" height="1500" alt="En fyll-inn-oppgave om hvordan blodglukosen reguleres, med noen få tomme felt, vist på mobil." loading="lazy" decoding="async"></picture></figure>
+              <div class="afb-test__body">
+                <h3 class="afb-test__title">For tunge fyll-inn-oppgaver</h3>
+                <dl class="afb-test__steps">
+                  <dt>Problem</dt><dd>Medstudenter syntes noen fyll-inn-oppgaver hadde for mange tomme felt og var vanskelige å gjette.</dd>
+                  <dt>Endring</dt><dd>Maks seks felt per oppgave, valgt tilfeldig hver gang, og korte hint i parentes.</dd>
+                  <dt>Hvorfor</dt><dd>Oppgavene skal gi mestring og repetisjon, ikke føles som en gjettelek.</dd>
+                </dl>
               </div>
             </li>
-            <li class="afb-modes__item">
-              <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 13l2 2 4-4"/></svg></span>Eksamen</h3>
-              <div class="afb-modes__panel">
-                <p class="afb-modes__body"><mark>Tidligere interaktive NOKUT-eksamener</mark> fra 2016–2026 med fasit og forklaring, også figuroppgaver. Kan tas som en hel eksamen på tid.</p>
+            <li class="afb-test__card">
+              <figure class="afb-test__media"><picture><source type="image/webp" srcset="./assets/afb/mobil_skriv_riktig-1000.webp 1000w, ./assets/afb/mobil_skriv_riktig.webp 1500w" sizes="(max-width: 800px) 100vw, 360px"><img src="./assets/afb/mobil_skriv_riktig.png" width="1500" height="1500" alt="Et fritekstsvar om mastceller ved betennelse som er rettet som riktig, vist på mobil." loading="lazy" decoding="async"></picture></figure>
+              <div class="afb-test__body">
+                <h3 class="afb-test__title">Rettingen må være rettferdig</h3>
+                <dl class="afb-test__steps">
+                  <dt>Problem</dt><dd>Riktige svar med andre ord eller skrivefeil ble underkjent. Samtidig ble enkelte feil svar godkjent fordi de lignet på riktige.</dd>
+                  <dt>Endring</dt><dd>Rettingen godtar synonymer og små skrivefeil, men har egne lister over feil svar som alltid blir underkjent. Knappen «Jeg hadde egentlig rett» lar brukeren overstyre.</dd>
+                  <dt>Hvorfor</dt><dd>Hvis brukerne ikke stoler på rettingen, slutter de å bruke den.</dd>
+                </dl>
               </div>
             </li>
-            <li class="afb-modes__item">
-              <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></span>Skriv svaret</h3>
-              <div class="afb-modes__panel">
-                <p class="afb-modes__body">Over 500 spørsmål der man <mark>skriver svaret selv og får det rettet automatisk</mark>, inkludert figurer og fyll-inn-oppgaver.</p>
-              </div>
-            </li>
-            <li class="afb-modes__item">
-              <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Statistikk</h3>
-              <div class="afb-modes__panel">
-                <p class="afb-modes__body">Viser hva man kan, og hva man <mark>bør øve mer på</mark>.</p>
-                <p class="afb-modes__body afb-modes__body--extra">Brukere kan lage konto, få fremgangen lagret og lage sine egne flashcards.</p>
+            <li class="afb-test__card">
+              <figure class="afb-test__media"><picture><source type="image/webp" srcset="./assets/afb/kapittelvalg_utsnitt-1000.webp 1000w, ./assets/afb/kapittelvalg_utsnitt.webp 1500w" sizes="(max-width: 800px) 100vw, 360px"><img src="./assets/afb/kapittelvalg_utsnitt.png" width="1500" height="1500" alt="Utsnitt av nedtrekksmenyen der man velger ett av 22 kapitler, fra Grunnleggende begreper til Forplantningen." loading="lazy" decoding="async"></picture></figure>
+              <div class="afb-test__body">
+                <h3 class="afb-test__title">Forutsigbar eksamensvisning</h3>
+                <dl class="afb-test__steps">
+                  <dt>Problem</dt><dd>En stokke-knapp gjorde det vanskelig å finne igjen oppgaver og sammenligne med sensorveiledningen.</dd>
+                  <dt>Endring</dt><dd>Stokke-funksjonen i eksamensvisningen ble fjernet. Alle oppgaver vises i samme rekkefølge som i den originale eksamenen, og man kan velge kapittel eller eksamen fra en enkel meny.</dd>
+                  <dt>Hvorfor</dt><dd>Når man øver på en eksamen, vil man ha samme rekkefølge som i originalen.</dd>
+                </dl>
               </div>
             </li>
           </ul>
+          <p class="afb-test__note">Tilbakemeldingene kom direkte fra brukerne, via en diskret meldingsknapp nederst på siden og i samtaler med medstudenter.</p>
+        </div>
+      </section>
 
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
           <figure class="afb-video">
             <video controls playsinline preload="metadata" width="1920" height="1080"
               poster="./assets/afb/afb-skjermopptak-poster.webp"
@@ -405,20 +489,76 @@
             </video>
             <figcaption class="afb-caption"><strong>Se plattformen i bruk.</strong> Flashcards, egne kort, eksamensoppgaver og «Skriv svaret» (med lyd).</figcaption>
           </figure>
-
         </div>
       </section>
 
       <section class="afb-stmt reveal">
         <div class="afb-stmt__inner">
-          <p class="afb-stmt__eyebrow">Design og resultat</p>
+          <p class="afb-stmt__eyebrow">Designutfordring</p>
+          <div class="afb-stmt__row">
+            <h2 class="afb-stmt__heading">Den vanskeligste designutfordringen</h2>
+            <div class="afb-stmt__prose">
+              <p>Å rette fritekst automatisk på norsk var den største utfordringen. Hvis rettingen er for streng, blir riktige svar underkjent fordi de er formulert annerledes. Hvis den er for snill, blir feil svar godkjent.</p>
+              <p>Jeg landet på en løsning der hvert spørsmål har en liste over godkjente nøkkelord og synonymer, og der små skrivefeil tolereres. For de vanligste misforståelsene finnes det egne «feil-lister».</p>
+              <p>Når rettingen likevel tar feil, kan brukeren trykke «Jeg hadde egentlig rett». Det gjør systemet ærlig om hvor det kommer til kort, og brukeren beholder kontrollen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Design</p>
           <div class="afb-stmt__row">
             <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
             <div class="afb-stmt__prose">
               <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende.</p>
               <p>Grensesnittet er bevisst enkelt med én oppgave om gangen, så det ikke blir overveldende.</p>
               <p class="afb-stmt__lead afb-stmt__lead--split">Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
-              <a class="afb-btn" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Galleri</p>
+          <h2 class="afb-stmt__heading">Små valg som gjør øvingen enklere</h2>
+          <ul class="afb-gallery">
+            <li><figure><picture><source type="image/webp" srcset="./assets/afb/galleri_1_flashcard-1000.webp 1000w, ./assets/afb/galleri_1_flashcard.webp 2000w" sizes="(max-width: 760px) 100vw, 720px"><img src="./assets/afb/galleri_1_flashcard.png" width="2000" height="1162" alt="Et flashcard med spørsmålet «Hva er immunforsvarets tre hovedoppgaver?» midt på en rolig, lys flate." loading="lazy" decoding="async"></picture><figcaption class="afb-caption">Ett spørsmål om gangen, med store bokstaver og lite støy rundt.</figcaption></figure></li>
+            <li><figure><picture><source type="image/webp" srcset="./assets/afb/galleri_3_skriv_start-1000.webp 1000w, ./assets/afb/galleri_3_skriv_start.webp 2000w" sizes="(max-width: 760px) 100vw, 720px"><img src="./assets/afb/galleri_3_skriv_start.png" width="2000" height="1162" alt="Startskjermen for «Skriv svaret» med temaknapper, valget Tilpasset og antall spørsmål." loading="lazy" decoding="async"></picture><figcaption class="afb-caption">Velg tema og antall spørsmål. «Tilpasset» gir flest spørsmål fra det du sliter med.</figcaption></figure></li>
+            <li><figure><picture><source type="image/webp" srcset="./assets/afb/galleri_4_fyll_inn-1000.webp 1000w, ./assets/afb/galleri_4_fyll_inn.webp 2000w" sizes="(max-width: 760px) 100vw, 720px"><img src="./assets/afb/galleri_4_fyll_inn.png" width="2000" height="1162" alt="En fyll-inn-oppgave om røde blodlegemer med fem tomme felt og knappene Sjekk og Vet ikke." loading="lazy" decoding="async"></picture><figcaption class="afb-caption">Fyll-inn med maks seks felt. Enter hopper til neste felt.</figcaption></figure></li>
+            <li><figure><picture><source type="image/webp" srcset="./assets/afb/galleri_5_resultat-1000.webp 1000w, ./assets/afb/galleri_5_resultat.webp 2000w" sizes="(max-width: 760px) 100vw, 720px"><img src="./assets/afb/galleri_5_resultat.png" width="2000" height="1250" alt="Resultatskjermen med 9 av 10 riktige, fordeling per tema og spørsmålet man bommet på." loading="lazy" decoding="async"></picture><figcaption class="afb-caption">Etter hver runde ser du hva som satt, og kan øve på det du bommet på.</figcaption></figure></li>
+            <li><figure><picture><source type="image/webp" srcset="./assets/afb/galleri_6_statistikk-1000.webp 1000w, ./assets/afb/galleri_6_statistikk.webp 2000w" sizes="(max-width: 760px) 100vw, 720px"><img src="./assets/afb/galleri_6_statistikk.png" width="2000" height="1162" alt="Statistikksiden «Din fremgang» med 43 % samlet og en liste over kapitler man bør øve mest på." loading="lazy" decoding="async"></picture><figcaption class="afb-caption">Statistikken viser hvilke organsystemer du bør øve mest på.</figcaption></figure></li>
+            <li><figure><picture><source type="image/webp" srcset="./assets/afb/galleri_7_logg_inn-1000.webp 1000w, ./assets/afb/galleri_7_logg_inn.webp 2000w" sizes="(max-width: 760px) 100vw, 720px"><img src="./assets/afb/galleri_7_logg_inn.png" width="2000" height="1162" alt="Innloggingsvinduet med Fortsett med Google eller e-post og passord." loading="lazy" decoding="async"></picture><figcaption class="afb-caption">Med konto lagres fremgangen, så du kan fortsette på en annen enhet.</figcaption></figure></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- «Hva brukerne sier» — fyll inn og flytt ut av kommentaren for å vise seksjonen:
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Tilbakemeldinger</p>
+          <h2 class="afb-stmt__heading">Hva brukerne sier</h2>
+          <blockquote class="afb-stmt__prose">
+            <p>«[sitat]»</p>
+            <footer>— [fornavn], sykepleiestudent ved [studiested]</footer>
+          </blockquote>
+        </div>
+      </section>
+      -->
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
+          <figure class="afb-fig" style="margin-top:0">
+            <picture><source type="image/webp" srcset="./assets/afb/tre_mobiler_lys-1000.webp 1000w, ./assets/afb/tre_mobiler_lys.webp 2000w" sizes="(max-width: 1280px) 100vw, 1120px"><img src="./assets/afb/tre_mobiler_lys.png" width="2000" height="1250" alt="Tre mobiler på lys bakgrunn med et flashcard, en eksamensoppgave og et rettet fritekstsvar." loading="lazy" decoding="async"></picture>
+          </figure>
+          <div class="afb-stmt__row" style="margin-top:var(--fig-gap)">
+            <h2 class="afb-stmt__heading">Refleksjon og veien videre</h2>
+            <div class="afb-stmt__prose">
+              <p>Det viktigste jeg lærte, var hvor mye små detaljer betyr for tilliten til et læringsverktøy. Én urettferdig retting kan få noen til å slutte å bruke siden.</p>
+              <p>Neste steg er en tilsvarende plattform for sykdomslære, og å gjøre siden tilgjengelig som app på mobilen.</p>
+              <a class="afb-btn afb-btn--end" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
                 Besøk nettsiden
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span class="afb-sr">(åpnes i ny fane)</span>
@@ -488,47 +628,6 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
 
-    // Hero marquee — rAF-driven so speed can ease: slows on hover, picks up with scroll velocity
-    (function() {
-      var root = document.getElementById('afbMarquee');
-      var track = document.getElementById('afbMqTrack');
-      if (!root || !track) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var BASE = 42;               // px per second
-      var x = 0, speed = BASE, target = BASE, boost = 0, last = 0, lastY = window.scrollY, visible = true;
-      var setW = track.firstElementChild.getBoundingClientRect().width;
-      function measure() { setW = track.firstElementChild.getBoundingClientRect().width; }
-      window.addEventListener('resize', measure);
-      window.addEventListener('load', measure);
-      root.addEventListener('mouseenter', function() { target = BASE * 0.2; });
-      root.addEventListener('mouseleave', function() { target = BASE; });
-      window.addEventListener('scroll', function() {
-        var y = window.scrollY;
-        boost = Math.min(boost + Math.abs(y - lastY) * 6, 900);
-        lastY = y;
-      }, { passive: true });
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function(e) { visible = e[0].isIntersecting; wake(); }).observe(root);
-      }
-      function frame(t) {
-        var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
-        last = t;
-        speed += (target - speed) * Math.min(dt * 4, 1);
-        boost *= Math.pow(0.04, dt);
-        if (visible && setW) {
-          x -= (speed + boost) * dt;
-          if (x <= -setW) x += setW;
-          track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
-        }
-        if (visible && !document.hidden) raf = requestAnimationFrame(frame);
-        else { raf = 0; last = 0; }
-      }
-      var raf = 0;
-      function wake() { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
-      document.addEventListener('visibilitychange', wake);
-      wake();
-    })();
-
     // Hero illustrations: gentle scroll parallax (they drift upward a little slower than the page)
     (function() {
       var ills = [].slice.call(document.querySelectorAll('[data-parallax]'));
@@ -542,18 +641,20 @@
       window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     })();
 
-    // Highlighter: stagger each mark, then sweep them in once the cards are properly in view
-    var modes = document.querySelector('.afb-modes');
-    if (modes) {
-      modes.querySelectorAll('mark').forEach(function(m, i) { m.style.setProperty('--d', (0.4 + i * 0.6) + 's'); });
-      if ('IntersectionObserver' in window) {
-        var markObserver = new IntersectionObserver(function(entries) {
-          if (entries[0].isIntersecting) { modes.classList.add('is-marked'); markObserver.disconnect(); }
-        }, { threshold: 0.35 });
-        markObserver.observe(modes);
-      } else {
-        modes.classList.add('is-marked');
-      }
+    // Highlighter: each folder card sweeps its own marks in once it is properly in view
+    var cards = document.querySelectorAll('.afb-modes__item');
+    cards.forEach(function(card) {
+      card.querySelectorAll('mark').forEach(function(m, i) { m.style.setProperty('--d', (0.3 + i * 0.6) + 's'); });
+    });
+    if ('IntersectionObserver' in window) {
+      var markObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('is-marked'); markObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.6 });
+      cards.forEach(function(c) { markObserver.observe(c); });
+    } else {
+      cards.forEach(function(c) { c.classList.add('is-marked'); });
     }
   </script>
 </body>
