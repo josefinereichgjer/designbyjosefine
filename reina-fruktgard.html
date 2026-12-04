@@ -372,6 +372,18 @@
         updateDots();
       }
       document.getElementById("stripNext")?.addEventListener("click", () => scrollTo(current + 1));
+      // Arrow keys step the slideshow while it is on screen (the lightbox handles them itself when open)
+      let inView = false;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(e => { inView = e[0].isIntersecting; }, { threshold: 0.3 }).observe(viewport);
+      }
+      document.addEventListener("keydown", e => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        if (!inView || document.querySelector(".lb-overlay.lb-open, .original-modal--open")) return;
+        if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+        e.preventDefault();
+        scrollTo(current + (e.key === "ArrowRight" ? 1 : -1));
+      });
       document.getElementById("stripPrev")?.addEventListener("click", () => scrollTo(current - 1));
       let dragging = false, didDrag = false, startX = 0, scrollLeft = 0;
       viewport.addEventListener("mousedown", e => { dragging = true; didDrag = false; startX = e.pageX - viewport.offsetLeft; scrollLeft = viewport.scrollLeft; viewport.style.cursor = "grabbing"; });
