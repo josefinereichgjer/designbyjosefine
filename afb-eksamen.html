@@ -344,8 +344,12 @@
     .afb-video .afb-caption { margin-left: 0; }
 
 
+    /* Forced hyphen + line break: desktop heading / mobile hero title */
+    .afb-brk-mob { display: none; }
     /* ── Mobile only (≤700px): less scrolling. Desktop is untouched. ── */
     @media (max-width: 700px) {
+      .afb-brk-mob { display: inline; }
+      .afb-brk-desk { display: none; }
       .proj-main { --section-y: 56px; --fig-gap: 30px; }
       /* Hero: gradient runs all the way down behind the mockup (no overhang into the cards) */
       .afb-hero__media { margin-bottom: -7.8%; } /* gradient ends at the laptop base (≈86% down the image; % margins are of width) */
@@ -411,7 +415,7 @@
         <div class="afb-hero__grain"></div>
       </div>
       <p class="afb-hero__eyebrow">Konsept · UX/UI · Utvikling</p>
-      <h1 class="afb-hero__title">Eksamens&shy;trening i AFB</h1>
+      <h1 class="afb-hero__title">Eksamens<span class="afb-brk-mob" aria-hidden="true">-<br></span>&shy;trening i AFB</h1>
       <p class="afb-hero__meta"><span>Læringsdesign</span><span class="afb-hero__dot" aria-hidden="true"></span><span>Responsiv nettside</span><span class="afb-hero__dot" aria-hidden="true"></span><span>Spaced repetition</span></p>
       <figure class="afb-hero__media">
         <img src="./assets/afb/hero-skriv-svaret.webp" srcset="./assets/afb/hero-skriv-svaret-1000.webp 1000w, ./assets/afb/hero-skriv-svaret.webp 2000w" sizes="(max-width: 1000px) 100vw, 1000px" width="2000" height="1097" alt="«Skriv svaret» på laptop med valg av tema og antall spørsmål, og en fyll-inn-oppgave om blodglukose på mobil." fetchpriority="high" decoding="async">
@@ -475,7 +479,7 @@
         <div class="afb-stmt__inner">
           <p class="afb-stmt__eyebrow">Utfordringen og løsningen</p>
           <div class="afb-stmt__row">
-            <h2 class="afb-stmt__heading">Stort pensum, spredte eksamens&shy;oppgaver.</h2>
+            <h2 class="afb-stmt__heading">Stort pensum, spredte eksamens<span class="afb-brk-desk" aria-hidden="true">-<br></span>&shy;oppgaver.</h2>
             <div class="afb-stmt__prose">
               <p class="afb-stmt__lead">Pensumet i AFB er stort, og eksamensoppgavene fra NOKUT ligger spredt i PDF-er.</p>
               <p>Jeg ville samle alt på ett sted, så det ble lettere å øve aktivt i stedet for bare å lese.</p>
