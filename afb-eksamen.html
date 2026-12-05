@@ -301,21 +301,19 @@
     }
 
     /* The four practice modes — folder cards */
-    /* Each mode is a folder: a cream tab (styled like the active tab on the AFB site) on a red folder body */
+    /* Each mode: icon + heading, plain black text, no box */
     .afb-modes__item { display: flex; flex-direction: column; min-width: 0; }
     .afb-modes__tab {
       align-self: flex-start;
       display: inline-flex; align-items: center; gap: 10px;
-      margin: 0; padding: 13px 24px 11px;
-      background: #F8F4EC; color: var(--afb-brand-red);
-      border: 1px solid rgba(196, 5, 0, .12); border-bottom: 0;
-      border-radius: 16px 16px 0 0;
+      margin: 0 0 14px; padding: 0;
+      color: var(--afb-ink);
       font-family: var(--afb-sans); font-weight: 700; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); letter-spacing: .01em; line-height: 1.2;
     }
-    .afb-modes__icon { display: inline-flex; color: var(--afb-brand-red); }
+    .afb-modes__icon { display: inline-flex; color: var(--afb-ink); }
     .afb-modes__icon svg { width: 20px; height: 20px; }
-    .afb-modes__panel { flex: 1; background: var(--afb-brand-red); color: #fff; border-radius: 0 var(--radius-content) var(--radius-content) var(--radius-content); padding: clamp(22px, 2.6vw, 30px); }
-    .afb-modes__body { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.6; color: rgba(255,255,255,.92); margin: 0; }
+    .afb-modes__panel { flex: 1; }
+    .afb-modes__body { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.6; color: var(--afb-ink); margin: 0; }
     .afb-modes__body--extra { margin-top: 12px; }
     .afb-modes__body mark {
       background: linear-gradient(var(--afb-lime), var(--afb-lime)) no-repeat 0 0 / 100% 100%;
@@ -360,7 +358,6 @@
       .afb-stmt__eyebrow { margin-bottom: 16px; }
       .afb-features { gap: 52px; margin-top: 40px; }
       /* Eksamen: laptop and phone stay side by side, same as desktop */
-      .afb-modes__panel { padding: 18px 20px; }
 
       /* Swipeable rows: user-testing cards and gallery become slideshows that bleed to the screen edges */
       .afb-test__grid, .afb-gallery {
