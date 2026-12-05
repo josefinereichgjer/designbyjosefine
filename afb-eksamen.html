@@ -150,6 +150,9 @@
     .afb-stats .afb-video { margin-bottom: var(--fig-gap); }
     .afb-stats__list { list-style: none; margin: 0 auto; padding: 0; max-width: 1120px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--col-gap); }
     .afb-stats__item { border-top: 2px solid var(--afb-red); padding-top: 16px; }
+    /* The year range is longer than the other numbers: shrink it to fit its column, never larger than the rest */
+    .afb-stats__item--range { container-type: inline-size; }
+    .afb-stats__item--range .afb-stats__num { font-size: min(clamp(2.5rem, 5vw, 4rem), 18cqi); white-space: nowrap; }
     .afb-stats__num { display: block; font-family: var(--afb-sans); font-weight: 600; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; color: var(--afb-ink); }
     .afb-stats__label { display: block; margin-top: 10px; font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.4; color: var(--afb-ink-muted); }
     @media (max-width: 700px) {
@@ -225,15 +228,15 @@
     .afb-popup.is-back { animation: afbPopIn .45s cubic-bezier(.2, .8, .2, 1) both; }
     @keyframes afbPopIn { from { opacity: 0; transform: translateY(12px) scale(.96); } }
     @media (prefers-reduced-motion: reduce) { .afb-popup.is-closing, .afb-popup.is-back { transition: none; animation: none; } }
-    /* Desktop: the left column stretches to the prose height and the stack is centred in the space under the heading */
+    /* «Små påminnelser underveis»: its own row, popups beside the text that explains them */
+    .afb-remind { margin-top: clamp(56px, 7vw, 96px); }
+    .afb-remind .afb-stmt__sub { margin-top: 0; }
     @media (min-width: 901px) {
-      .afb-popwrap { align-self: stretch; display: flex; flex-direction: column; }
-      .afb-popstack { margin-top: auto; margin-bottom: auto; padding-top: clamp(32px, 4vw, 48px); }
+      .afb-remind .afb-popstack { align-self: center; margin: 0; }
     }
-    /* Under 900px: no stack — heading, text, then the popups one below the other */
+    /* Under 900px: no stack — text first, then the popups one below the other */
     @media (max-width: 900px) {
-      .afb-popwrap { display: contents; }
-      .afb-popstack { order: 3; margin: 0; }
+      .afb-remind .afb-popstack { order: 2; margin: 16px 0 0; }
       .afb-popup, .afb-popup:nth-child(2), .afb-popup:hover, .afb-popup:focus-visible, .afb-popup:nth-child(2):hover { transform: none; }
       .afb-popup + .afb-popup { margin-top: -9%; }
     }
@@ -406,7 +409,7 @@
         <div class="afb-hero__grain"></div>
       </div>
       <p class="afb-hero__eyebrow">Konsept · UX/UI · Utvikling</p>
-      <h1 class="afb-hero__title">Eksamens-<br>trening i AFB</h1>
+      <h1 class="afb-hero__title">Eksamens&shy;trening i AFB</h1>
       <p class="afb-hero__meta"><span>Læringsdesign</span><span class="afb-hero__dot" aria-hidden="true"></span><span>Responsiv nettside</span><span class="afb-hero__dot" aria-hidden="true"></span><span>Spaced repetition</span></p>
       <figure class="afb-hero__media">
         <img src="./assets/afb/hero-skriv-svaret.webp" srcset="./assets/afb/hero-skriv-svaret-1000.webp 1000w, ./assets/afb/hero-skriv-svaret.webp 2000w" sizes="(max-width: 1000px) 100vw, 1000px" width="2000" height="1097" alt="«Skriv svaret» på laptop med valg av tema og antall spørsmål, og en fyll-inn-oppgave om blodglukose på mobil." fetchpriority="high" decoding="async">
@@ -458,9 +461,9 @@
         <li class="afb-stats__item"><span class="afb-stats__num">XXX</span><span class="afb-stats__label">registrerte brukere</span></li>
         -->
         <li class="afb-stats__item"><span class="afb-stats__num">1&nbsp;100+</span><span class="afb-stats__label">flashcards</span></li>
-        <li class="afb-stats__item"><span class="afb-stats__num">600+</span><span class="afb-stats__label">oppgaver med automatisk retting</span></li>
+        <li class="afb-stats__item"><span class="afb-stats__num">700+</span><span class="afb-stats__label">oppgaver med automatisk retting</span></li>
         <li class="afb-stats__item"><span class="afb-stats__num">22</span><span class="afb-stats__label">tidligere NOKUT-eksamener</span></li>
-        <li class="afb-stats__item"><span class="afb-stats__num">10&nbsp;år</span><span class="afb-stats__label">med eksamener (2016–2026)</span></li>
+        <li class="afb-stats__item afb-stats__item--range"><span class="afb-stats__num">2016–2026</span><span class="afb-stats__label">år med eksamener</span></li>
       </ul>
     </section>
 
@@ -508,7 +511,7 @@
               <div class="afb-modes__item">
                 <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></span>Skriv svaret</h3>
                 <div class="afb-modes__panel">
-                  <p class="afb-modes__body">Over 600 spørsmål der man <mark>skriver svaret selv og får det rettet automatisk</mark>, inkludert figurer og fyll-inn-oppgaver.</p>
+                  <p class="afb-modes__body">Over 700 spørsmål der man <mark>skriver svaret selv og får det rettet automatisk</mark>, inkludert figurer og fyll-inn-oppgaver.</p>
                 </div>
               </div>
               <figure class="afb-feature__media">
@@ -554,8 +557,8 @@
                 <h3 class="afb-test__title">Rettingen må være rettferdig</h3>
                 <dl class="afb-test__steps">
                   <dt>Problem</dt><dd>Riktige svar med andre ord eller skrivefeil ble underkjent. Samtidig ble enkelte feil svar godkjent fordi de lignet på riktige.</dd>
-                  <dt>Endring</dt><dd>Rettingen godtar synonymer og små skrivefeil, men har egne lister over feil svar som alltid blir underkjent. Knappen «Jeg hadde egentlig rett» lar brukeren overstyre.</dd>
-                  <dt>Hvorfor</dt><dd>Hvis brukerne ikke stoler på rettingen, slutter de å bruke den.</dd>
+                  <dt>Endring</dt><dd>Rettingen ble justert etter eksemplene medstudentene sendte inn, og brukeren fikk mulighet til å overstyre den.</dd>
+                  <dt>Hvorfor</dt><dd>Studentene vil øve på faget, ikke på å formulere seg slik maskinen forventer.</dd>
                 </dl>
               </div>
             </li>
@@ -581,9 +584,9 @@
           <div class="afb-stmt__row">
             <h2 class="afb-stmt__heading">Den vanskeligste designutfordringen</h2>
             <div class="afb-stmt__prose">
-              <p>Å rette fritekst automatisk på norsk var den største utfordringen. Hvis rettingen er for streng, blir riktige svar underkjent fordi de er formulert annerledes. Hvis den er for snill, blir feil svar godkjent.</p>
-              <p class="afb-desk">Jeg landet på en løsning der hvert spørsmål har en liste over godkjente nøkkelord og synonymer, og der små skrivefeil tolereres. For de vanligste misforståelsene finnes det egne «feil-lister».</p>
-              <p>Når rettingen likevel tar feil, kan brukeren trykke «Jeg hadde egentlig rett». Det gjør systemet ærlig om hvor det kommer til kort, og brukeren beholder kontrollen.</p>
+              <p>Å rette fritekst automatisk på norsk var den største utfordringen. Samme svar kan skrives på mange måter, med ulike bøyninger, sammensatte ord og skrivefeil.</p>
+              <p class="afb-desk">Løsningen er regelbasert: hvert spørsmål har en liste over nøkkelord og synonymer som må være med, og små skrivefeil tolereres. For de vanligste misforståelsene finnes det egne «feil-lister», slik at et svar som ligner på det riktige, men betyr noe annet, likevel blir underkjent.</p>
+              <p>Der reglene ikke strekker til, kan brukeren selv overstyre med knappen «Jeg hadde egentlig rett».</p>
             </div>
           </div>
         </div>
@@ -593,9 +596,19 @@
         <div class="afb-stmt__inner">
           <p class="afb-stmt__eyebrow">Design</p>
           <div class="afb-stmt__row">
-            <div class="afb-popwrap">
-              <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
-              <div class="afb-popstack">
+            <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
+            <div class="afb-stmt__prose">
+              <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende. Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
+              <h3 class="afb-stmt__sub">Design som støtter læringen</h3>
+              <ul class="afb-list">
+                <li><strong>Lav kognitiv belastning:</strong> én oppgave om gangen, maks seks tomme felt i fyll-inn-oppgavene og korte hint i parentes. Pensum er krevende nok, grensesnittet skal ikke ta ekstra kapasitet.</li>
+                <li><strong>Tydelig visuelt hierarki:</strong> spørsmålet står alltid øverst og størst, og den røde fargen er spart til det man skal gjøre eller legge merke til.</li>
+                <li><strong>Umiddelbare tilbakemeldinger:</strong> svaret rettes med en gang, så man vet om man har forstått før man går videre, og statistikken viser hva som sitter og hva man bør øve mer på.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="afb-stmt__row afb-remind">
+            <div class="afb-popstack">
                 <ul class="afb-popups">
                 <li class="afb-popup" tabindex="0">
                   <picture><source type="image/webp" srcset="./assets/afb/popup_sjokolade-800.webp 800w, ./assets/afb/popup_sjokolade.webp 1536w" sizes="(max-width: 900px) 100vw, 400px"><img src="./assets/afb/popup_sjokolade-800.webp" width="1536" height="627" alt="Popup med to sjokoladeplater: «Pause-tid! Ta en sjokoladebit, så husker du mer etterpå»." loading="lazy" decoding="async"></picture>
@@ -608,10 +621,8 @@
                 </li>
               </ul>
               <p class="afb-credit">3D-illustrasjoner: Unerispace, adimaskur48 og PixelSquid360 via Envato Elements.</p>
-              </div>
             </div>
             <div class="afb-stmt__prose">
-              <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende. <span class="afb-desk">Grensesnittet er bevisst enkelt med én oppgave om gangen, så det ikke blir overveldende. </span>Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
               <h3 class="afb-stmt__sub">Små påminnelser underveis</h3>
               <p>Eksamenslesing er lange økter, og det er lett å glemme både pauser og hvor mye man faktisk har fått gjort. Derfor har jeg lagt inn tre små overraskelser som dukker opp mens man øver:</p>
               <ul class="afb-list">
@@ -644,7 +655,7 @@
           <div class="afb-stmt__row">
             <h2 class="afb-stmt__heading">Refleksjon og veien videre</h2>
             <div class="afb-stmt__prose">
-              <p>Det viktigste jeg lærte, var hvor mye små detaljer betyr for tilliten til et læringsverktøy. Én urettferdig retting kan få noen til å slutte å bruke siden.</p>
+              <p>Det viktigste jeg lærte, var verdien av å teste med ekte brukere tidlig. Flere av de største forbedringene, som færre tomme felt og fast rekkefølge i eksamensvisningen, kom fra medstudenter og ikke fra mine egne antakelser.</p>
               <p>Neste steg er en tilsvarende plattform for sykdomslære, og å gjøre siden tilgjengelig som app på mobilen.</p>
               <a class="afb-btn afb-btn--end" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
                 Besøk nettsiden
@@ -660,17 +671,17 @@
 
     <div class="proj-adjacent-cards">
       <a class="proj-adjacent-card proj-adjacent-card--prev" href="./we-visuell-profil.html">
-        <img class="proj-adjacent-card__img" src="./assets/we-banner.webp" alt="Stiftelsen WE" loading="lazy">
+        <img class="proj-adjacent-card__img" src="./assets/we-banner.webp" alt="" loading="lazy">
         <div class="proj-adjacent-card__label">
-          <span class="proj-adjacent-card__dir">←</span>
+          <span class="proj-adjacent-card__dir" aria-hidden="true">←</span>
           <span class="proj-adjacent-card__name">Stiftelsen WE</span>
         </div>
       </a>
       <a class="proj-adjacent-card proj-adjacent-card--next" href="./emanuel-vigeland.html">
-        <img class="proj-adjacent-card__img" src="./assets/norvald/homepage-em.webp" alt="Emanuel Vigeland Museum" loading="lazy">
+        <img class="proj-adjacent-card__img" src="./assets/norvald/homepage-em.webp" alt="" loading="lazy">
         <div class="proj-adjacent-card__label">
           <span class="proj-adjacent-card__name">Emanuel Vigeland Museum</span>
-          <span class="proj-adjacent-card__dir">→</span>
+          <span class="proj-adjacent-card__dir" aria-hidden="true">→</span>
         </div>
       </a>
     </div>
