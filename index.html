@@ -45,6 +45,66 @@
 
     .hero__text { text-align: center; }
 
+    /* Portrait circle — desktop only (explicitly requested round crop).
+       ≥1000px: sits to the left of the text. 701–999px: stacked above. */
+    .hero__portrait {
+      display: block;
+      width: clamp(180px, 15vw, 240px);
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      margin: 0 auto clamp(24px, 3.5vh, 40px);
+    }
+    .hero__portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.5s ease;
+    }
+    /* Hover: accent-blue wash (--accent #25499d) rising from the bottom */
+    .hero__portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top,
+        rgba(37, 73, 157, 0.85) 0%,
+        rgba(37, 73, 157, 0.45) 45%,
+        rgba(37, 73, 157, 0) 85%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .hero__portrait:hover::after { opacity: 1; }
+      .hero__portrait:hover img { filter: grayscale(0.45); }
+    }
+    @media (min-width: 1000px) {
+      .hero__grid {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        align-items: center;
+        column-gap: clamp(36px, 4.5vw, 80px);
+      }
+      .hero__portrait {
+        width: clamp(200px, 19vw, 320px);
+        margin: 0;
+      }
+      .hero__text { text-align: left; }
+      /* .hero prefix: these base rules come later in the file */
+      .hero .hero__eyebrow { justify-content: flex-start; }
+      .hero .hero__name {
+        margin-inline: 0;
+        font-size: clamp(28px, 3.05vw, 47px);
+      }
+    }
+    @media (max-width: 700px) {
+      .hero__portrait { display: none; }
+    }
+
     .hero__eyebrow {
       display: flex;
       align-items: center;
@@ -340,10 +400,11 @@
 
   <main class="hero">
     <div class="hero__grid">
+      <div class="hero__portrait rise"><img src="./assets/josefine-portrett.webp" alt="Portrett av Josefine" width="640" height="640" decoding="async" fetchpriority="high"></div>
       <div class="hero__text">
         <p class="hero__eyebrow rise">UX/UI &amp; grafisk design</p>
         <h1 class="hero__name">
-          <span class="hero__name-line"><span class="rise"><span class="hero__name-desktop">Hei, jeg er Josefine.<br>Jeg lager identiteter og<br>digitale produkter som er<br>gjennomtenkte og enkle å bruke.</span><span class="hero__name-mobile" aria-hidden="true">Hei, jeg er Josefine.<br>Jeg lager identiteter<br>og digitale produkter<br>som er gjennomtenkte<br>og enkle å bruke.</span></span></span>
+          <span class="hero__name-line"><span class="rise"><span class="hero__name-desktop">Hei, jeg er Josefine.<br>Jeg lager gjennomtenkte<br>digitale produkter og<br>identiteter som er<br>enkle å bruke.</span><span class="hero__name-mobile" aria-hidden="true">Hei, jeg er Josefine.<br>Jeg lager gjennomtenkte<br>digitale produkter og<br>identiteter som er<br>enkle å bruke.</span></span></span>
         </h1>
       </div>
     </div>
