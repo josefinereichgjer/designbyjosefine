@@ -215,6 +215,8 @@
       text-align: left;
     }
     .afb-caption strong { color: var(--afb-ink); font-weight: 600; }
+    /* Desktop: captions run the full width of their image/video (one line instead of wrapping at 62ch) */
+    @media (min-width: 701px) { .afb-caption { max-width: none; } .afb-fig .afb-caption { max-width: none; } }
 
     /* Summary — Project + Details cards */
     /* Sits right under the hero: the hero mockup hangs ~12vh down and just overlaps the top of these cards */
