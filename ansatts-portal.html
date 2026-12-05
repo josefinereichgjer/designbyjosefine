@@ -193,6 +193,12 @@
     .tn-hero__img { width: 56%; height: auto; display: block; flex: none; }
     .tn-hero__img--front { position: relative; z-index: 2; margin-right: -12%; }
     .tn-hero__img--back { position: relative; z-index: 1; transform: translateY(-4%) rotate(7deg); transform-origin: 50% 100%; }
+    /* Mobile: the gradient ends exactly at the bottom of the left (calendar) phone — no overhang, no empty band */
+    @media (max-width: 700px) {
+      .tn-hero { min-height: 0; }
+      .tn-hero__img-wrap { margin-bottom: -2.4%; } /* trims the phone's soft drop-shadow (% of width) */
+      body .tn-summary { padding-top: calc(var(--section-y) * 0.5 + 24px); } /* body: beats the base rule further down */
+    }
 
     /* Summary — independent rounded cards on a neutral gray/white background
        (Product / Details / Problem-Solution-Result), masonry-style, matching the reference's grayscale palette. */
