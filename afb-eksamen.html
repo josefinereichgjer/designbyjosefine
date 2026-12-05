@@ -296,6 +296,9 @@
     /* ── Mobile only (≤700px): less scrolling. Desktop is untouched. ── */
     @media (max-width: 700px) {
       .proj-main { --section-y: 56px; --fig-gap: 30px; }
+      /* Hero: gradient runs all the way down behind the mockup (no overhang into the cards) */
+      .afb-hero__media { margin-bottom: -7.8%; } /* gradient ends at the laptop base (≈86% down the image; % margins are of width) */
+      .afb-summary { padding-top: calc(7.8% + 24px); }
       .afb-desk { display: none !important; }
       /* No captions under images on mobile (the video keeps its short caption) */
       .afb-fig .afb-caption, .afb-feature__media .afb-caption, .afb-gallery .afb-caption { display: none; }
