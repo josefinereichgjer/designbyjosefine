@@ -203,7 +203,9 @@
     .afb-stmt__sub { font-family: var(--afb-sans); font-size: inherit; font-weight: 700; line-height: 1.4; color: var(--afb-ink); margin: 2em 0 .6em; }
     /* Desktop: the popups sit under the heading as a slightly overlapping stack of notifications;
        hovering (or focusing) one lifts it to the front so it can be read in full */
-    .afb-popups { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; width: 100%; }
+    .afb-popstack { margin: clamp(32px, 4vw, 48px) 0 0; }
+    .afb-popups { list-style: none; margin: 0; padding: 0; width: 100%; }
+    .afb-credit { font-family: var(--afb-sans); font-size: 12px; line-height: 1.5; color: var(--afb-ink-faint); margin: -2% 0 0 7%; position: relative; z-index: 4; } /* pulled up over the last PNG's transparent shadow margin */
     .afb-popup { position: relative; margin: 0; outline: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
     .afb-popup + .afb-popup { margin-top: -10%; } /* each card leaves the top of the one behind it visible */
     .afb-popup:nth-child(1) { z-index: 1; transform: rotate(-2.5deg); }
@@ -226,12 +228,12 @@
     /* Desktop: the left column stretches to the prose height and the stack is centred in the space under the heading */
     @media (min-width: 901px) {
       .afb-popwrap { align-self: stretch; display: flex; flex-direction: column; }
-      .afb-popups { margin-top: auto; margin-bottom: auto; padding-top: clamp(32px, 4vw, 48px); }
+      .afb-popstack { margin-top: auto; margin-bottom: auto; padding-top: clamp(32px, 4vw, 48px); }
     }
     /* Under 900px: no stack — heading, text, then the popups one below the other */
     @media (max-width: 900px) {
       .afb-popwrap { display: contents; }
-      .afb-popups { order: 3; width: 100%; margin-top: 0; margin-bottom: -10%; } /* the PNGs carry a transparent shadow margin, so pull the next section up */
+      .afb-popstack { order: 3; margin: 0; }
       .afb-popup, .afb-popup:nth-child(2), .afb-popup:hover, .afb-popup:focus-visible, .afb-popup:nth-child(2):hover { transform: none; }
       .afb-popup + .afb-popup { margin-top: -9%; }
     }
@@ -593,7 +595,8 @@
           <div class="afb-stmt__row">
             <div class="afb-popwrap">
               <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
-              <ul class="afb-popups">
+              <div class="afb-popstack">
+                <ul class="afb-popups">
                 <li class="afb-popup" tabindex="0">
                   <picture><source type="image/webp" srcset="./assets/afb/popup_sjokolade-800.webp 800w, ./assets/afb/popup_sjokolade.webp 1536w" sizes="(max-width: 900px) 100vw, 400px"><img src="./assets/afb/popup_sjokolade-800.webp" width="1536" height="627" alt="Popup med to sjokoladeplater: «Pause-tid! Ta en sjokoladebit, så husker du mer etterpå»." loading="lazy" decoding="async"></picture>
                 </li>
@@ -604,6 +607,8 @@
                   <picture><source type="image/webp" srcset="./assets/afb/popup_te-800.webp 800w, ./assets/afb/popup_te.webp 1536w" sizes="(max-width: 900px) 100vw, 400px"><img src="./assets/afb/popup_te-800.webp" width="1536" height="627" alt="Popup med en kopp te: «Feil er bare hjernen som lærer. DU klarer dette!»." loading="lazy" decoding="async"></picture>
                 </li>
               </ul>
+              <p class="afb-credit">3D-illustrasjoner: Unerispace, adimaskur48 og PixelSquid360 via Envato Elements.</p>
+              </div>
             </div>
             <div class="afb-stmt__prose">
               <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende. <span class="afb-desk">Grensesnittet er bevisst enkelt med én oppgave om gangen, så det ikke blir overveldende. </span>Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
