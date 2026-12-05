@@ -194,6 +194,48 @@
     .afb-test__note { font-family: var(--afb-sans); font-size: var(--t-body); line-height: 1.6; color: var(--afb-ink-muted); margin: calc(var(--fig-gap) * 0.8) 0 0; max-width: 62ch; }
     @media (max-width: 800px) { .afb-test__grid { grid-template-columns: 1fr; } }
 
+    /* "Små overraskelser" — bullet list in the prose, then the three popups staggered like stacked notifications */
+    .afb-list { list-style: none; margin: 0 0 1.1em; padding-left: 1.2em; }
+    .afb-list li { position: relative; margin: 0 0 .5em; }
+    .afb-list li::before { content: "–"; position: absolute; left: -1.2em; }
+    .afb-list strong { font-weight: 600; color: var(--afb-ink); }
+    .afb-hl { font-weight: 700; color: var(--afb-red); }
+    .afb-stmt__sub { font-family: var(--afb-sans); font-size: inherit; font-weight: 700; line-height: 1.4; color: var(--afb-ink); margin: 2em 0 .6em; }
+    /* Desktop: the popups sit under the heading as a slightly overlapping stack of notifications;
+       hovering (or focusing) one lifts it to the front so it can be read in full */
+    .afb-popups { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; width: 100%; }
+    .afb-popup { position: relative; margin: 0; outline: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+    .afb-popup + .afb-popup { margin-top: -10%; } /* each card leaves the top of the one behind it visible */
+    .afb-popup:nth-child(1) { z-index: 1; transform: rotate(-2.5deg); }
+    .afb-popup:nth-child(2) { z-index: 2; transform: translateX(6%); }
+    .afb-popup:nth-child(3) { z-index: 3; transform: rotate(1.5deg); }
+    /* Hover straightens a tilted card as it lifts */
+    .afb-popup:hover, .afb-popup:focus-visible { z-index: 10; transform: translateY(-6px) rotate(0) scale(1.04); }
+    .afb-popup:nth-child(2):hover, .afb-popup:nth-child(2):focus-visible { transform: translate(6%, -6px) scale(1.04); }
+    .afb-popup img { display: block; width: 100%; height: auto; }
+    @media (prefers-reduced-motion: reduce) { .afb-popup { transition: none; } }
+    /* Clickable X: an invisible button laid over the X drawn in the image (added by JS) */
+    .afb-popup__close { position: absolute; left: 88.7%; top: 20.3%; width: 9%; aspect-ratio: 1; min-width: 32px; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; z-index: 1; }
+    .afb-popup__close:hover { background: rgba(60, 20, 20, .08); }
+    .afb-popup__close:focus-visible { outline: 2px solid var(--afb-ink); outline-offset: 2px; }
+    .afb-popup.is-closing { opacity: 0; transform: scale(.92) !important; transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+    .afb-popup.is-first { margin-top: 0 !important; }
+    .afb-popup.is-back { animation: afbPopIn .45s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes afbPopIn { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+    @media (prefers-reduced-motion: reduce) { .afb-popup.is-closing, .afb-popup.is-back { transition: none; animation: none; } }
+    /* Desktop: the left column stretches to the prose height and the stack is centred in the space under the heading */
+    @media (min-width: 901px) {
+      .afb-popwrap { align-self: stretch; display: flex; flex-direction: column; }
+      .afb-popups { margin-top: auto; margin-bottom: auto; padding-top: clamp(32px, 4vw, 48px); }
+    }
+    /* Under 900px: no stack — heading, text, then the popups one below the other */
+    @media (max-width: 900px) {
+      .afb-popwrap { display: contents; }
+      .afb-popups { order: 3; width: 100%; margin-top: 0; margin-bottom: -10%; } /* the PNGs carry a transparent shadow margin, so pull the next section up */
+      .afb-popup, .afb-popup:nth-child(2), .afb-popup:hover, .afb-popup:focus-visible, .afb-popup:nth-child(2):hover { transform: none; }
+      .afb-popup + .afb-popup { margin-top: -9%; }
+    }
+
     /* Gallery — two columns, a "why" caption under each */
     .afb-gallery { list-style: none; margin: calc(var(--fig-gap) * 1.2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) var(--col-gap); }
     .afb-gallery figure { margin: 0; }
@@ -549,11 +591,31 @@
         <div class="afb-stmt__inner">
           <p class="afb-stmt__eyebrow">Design</p>
           <div class="afb-stmt__row">
-            <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
+            <div class="afb-popwrap">
+              <h2 class="afb-stmt__heading">Faglig, men varmt og motiverende.</h2>
+              <ul class="afb-popups">
+                <li class="afb-popup" tabindex="0">
+                  <picture><source type="image/webp" srcset="./assets/afb/popup_sjokolade-800.webp 800w, ./assets/afb/popup_sjokolade.webp 1536w" sizes="(max-width: 900px) 100vw, 400px"><img src="./assets/afb/popup_sjokolade-800.webp" width="1536" height="627" alt="Popup med to sjokoladeplater: «Pause-tid! Ta en sjokoladebit, så husker du mer etterpå»." loading="lazy" decoding="async"></picture>
+                </li>
+                <li class="afb-popup" tabindex="0">
+                  <picture><source type="image/webp" srcset="./assets/afb/popup_katt-800.webp 800w, ./assets/afb/popup_katt.webp 1536w" sizes="(max-width: 900px) 100vw, 400px"><img src="./assets/afb/popup_katt-800.webp" width="1536" height="627" alt="Popup med en jublende katt: «Se på DEG! Hver time nå gjør eksamen litt lettere»." loading="lazy" decoding="async"></picture>
+                </li>
+                <li class="afb-popup" tabindex="0">
+                  <picture><source type="image/webp" srcset="./assets/afb/popup_te-800.webp 800w, ./assets/afb/popup_te.webp 1536w" sizes="(max-width: 900px) 100vw, 400px"><img src="./assets/afb/popup_te-800.webp" width="1536" height="627" alt="Popup med en kopp te: «Feil er bare hjernen som lærer. DU klarer dette!»." loading="lazy" decoding="async"></picture>
+                </li>
+              </ul>
+            </div>
             <div class="afb-stmt__prose">
-              <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende.</p>
-              <p class="afb-desk">Grensesnittet er bevisst enkelt med én oppgave om gangen, så det ikke blir overveldende.</p>
-              <p class="afb-stmt__lead afb-stmt__lead--split">Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
+              <p>Uttrykket er inspirert av klassiske anatomiplansjer: en dyp rød fargepalett, anatomiske illustrasjoner i toppen og den kraftige skrifttypen Kaluk i titlene. Jeg ville at det skulle føles faglig, men varmt og motiverende. <span class="afb-desk">Grensesnittet er bevisst enkelt med én oppgave om gangen, så det ikke blir overveldende. </span>Jeg har brukt plattformen selv frem mot eksamen og delt den gratis med medstudenter.</p>
+              <h3 class="afb-stmt__sub">Små påminnelser underveis</h3>
+              <p>Eksamenslesing er lange økter, og det er lett å glemme både pauser og hvor mye man faktisk har fått gjort. Derfor har jeg lagt inn tre små overraskelser som dukker opp mens man øver:</p>
+              <ul class="afb-list">
+                <li><strong>Etter 30 minutter:</strong> en påminnelse om å ta en pause, med en sjokoladebit 🍫</li>
+                <li><strong>Hver time, eller etter 30 flashcards:</strong> en katt som heier og minner deg på at innsatsen teller 💛</li>
+                <li><strong>Etter fire feil på rad:</strong> en kopp te og en påminnelse om at feil bare er hjernen som lærer ☕</li>
+              </ul>
+              <p>Meldingene kommer bare én gang om gangen, aldri midt i eksamensmodus, og forsvinner av seg selv etter noen sekunder. De skal ikke forstyrre, bare gi en liten følelse av mestring.</p>
+              <p>Tanken er at <strong class="afb-hl">motivasjon</strong> handler om mer enn innhold. Når man sitter alene med pensum, kan en liten <strong class="afb-hl">anerkjennelse</strong> gjøre at man orker å fortsette litt til, eller minne en på å puste ut før frustrasjonen tar over.</p>
             </div>
           </div>
         </div>
@@ -574,10 +636,7 @@
 
       <section class="afb-stmt reveal">
         <div class="afb-stmt__inner">
-          <figure class="afb-fig afb-desk" style="margin-top:0">
-            <picture><source type="image/webp" srcset="./assets/afb/tre_mobiler_lys-1000.webp 1000w, ./assets/afb/tre_mobiler_lys.webp 2000w" sizes="(max-width: 1280px) 100vw, 1120px"><img src="./assets/afb/tre_mobiler_lys.png" width="2000" height="1250" alt="Tre mobiler på lys bakgrunn med et flashcard, en eksamensoppgave og et rettet fritekstsvar." loading="lazy" decoding="async"></picture>
-          </figure>
-          <div class="afb-stmt__row" style="margin-top:var(--fig-gap)">
+          <div class="afb-stmt__row">
             <h2 class="afb-stmt__heading">Refleksjon og veien videre</h2>
             <div class="afb-stmt__prose">
               <p>Det viktigste jeg lærte, var hvor mye små detaljer betyr for tilliten til et læringsverktøy. Én urettferdig retting kan få noen til å slutte å bruke siden.</p>
@@ -651,6 +710,40 @@
       });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+
+    // "Små overraskelser": the X on each popup really closes it. When all three are closed, they come back.
+    (function() {
+      var list = document.querySelector('.afb-popups');
+      if (!list) return;
+      var items = Array.prototype.slice.call(list.querySelectorAll('.afb-popup'));
+      function markFirst() {
+        var first = true;
+        items.forEach(function(li) { li.classList.toggle('is-first', first && !li.hidden); if (!li.hidden) first = false; });
+      }
+      items.forEach(function(li) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'afb-popup__close';
+        btn.setAttribute('aria-label', 'Lukk melding');
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          li.classList.add('is-closing');
+          setTimeout(function() {
+            li.hidden = true;
+            li.classList.remove('is-closing', 'is-back');
+            markFirst();
+            if (items.every(function(x) { return x.hidden; })) {
+              setTimeout(function() {
+                items.forEach(function(x) { x.hidden = false; x.classList.add('is-back'); });
+                markFirst();
+              }, 900);
+            }
+          }, 250);
+        });
+        li.appendChild(btn);
+      });
+      markFirst();
+    })();
 
     // Hero video: autoplays muted (browser rule); pauses off-screen and for reduced-motion users
     (function() {
