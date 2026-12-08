@@ -756,6 +756,7 @@ def render_page(project):
 
   <script src="./projects.js?v=6"></script>
   <script>{js}</script>
+  <script src="./fluid-footer.js" defer></script>
 <script data-goatcounter="https://designbyjosefine.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>"""
