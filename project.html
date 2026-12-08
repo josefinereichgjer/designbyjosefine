@@ -44,18 +44,18 @@
     <article class="project" id="project"></article>
   </main>
 
-  <script src="./projects.js?v=7" defer></script>
+  <script src="./projects.js?v=7"></script>
   <script>
     var header = document.getElementById('projHeader');
-    var toggle = document.getElementById('projToggle');
-    toggle.addEventListener('click', function() {
+    var projToggleBtn = document.getElementById('projToggle');
+    projToggleBtn.addEventListener('click', function() {
       var open = header.classList.toggle('proj-header--open');
-      toggle.setAttribute('aria-expanded', String(open));
+      projToggleBtn.setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', function(e) {
       if (!header.contains(e.target)) {
         header.classList.remove('proj-header--open');
-        toggle.setAttribute('aria-expanded', 'false');
+        projToggleBtn.setAttribute('aria-expanded', 'false');
       }
     });
     const $ = (s) => document.querySelector(s);

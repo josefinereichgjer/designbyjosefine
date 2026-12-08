@@ -1,8 +1,8 @@
 /*
   Fluid wordmark footer.
-  A big inflated "Josefine" at the bottom of every page. Moving the cursor
-  (or a finger) over it pours ink into the letters; the ink swirls along the
-  movement, stays inside the letter shapes and slowly fades back to white.
+  A big inflated "Josefine" at the bottom of every page. Hovering it (or tapping
+  on a phone) grows a ball of navy ink from the entry point until the whole
+  name is filled, with the same wobbly edge as the page transition.
 
   Include once per page, just before </body>:
     <script src="./fluid-footer.js" defer></script>
@@ -203,7 +203,7 @@
     var H = Math.round(L.asc + L.desc + padPx * 1.4);
 
     var c = document.createElement('canvas'); c.width = W; c.height = H;
-    var g = c.getContext('2d');
+    var g = c.getContext('2d', { willReadFrequently: true });   // read back once on the CPU, no GPU stall
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     g.fillStyle = '#fff'; g.strokeStyle = '#fff';
     g.lineWidth = CHUB * fs; g.lineJoin = 'round'; g.lineCap = 'round';
@@ -275,7 +275,10 @@
     'else{float c=texture2D(uSrc,vUv).r+uVal.z*g;gl_FragColor=vec4(min(c,1.),0.,0.,1.);}}';
 
   var FS_RENDER = 'precision highp float;varying vec2 vUv;' +
-    'uniform sampler2D uMask;uniform sampler2D uDye;uniform vec2 uMTx;uniform vec2 uSTx;uniform vec3 uInk;uniform float uLin;uniform float uMetal;' +
+    'uniform sampler2D uMask;uniform sampler2D uDye;uniform vec2 uMTx;uniform vec2 uSTx;uniform vec3 uInk;uniform float uLin;uniform float uMetal;uniform float uAsp;uniform vec2 uBC;uniform float uBR;uniform float uBT;uniform vec2 uBV;' +
+    'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}' +
+    'float fbm(vec2 p){return .65*vn(p)+.35*vn(p*2.13+5.7);}' +
     'float T(vec2 p){return texture2D(uDye,p*uSTx).r;}' +
     'float D(vec2 uv){vec2 st=uv/uSTx-.5;vec2 i=floor(st);vec2 f=fract(st);' +
     'if(uLin<.5){float a=T(i+vec2(.5,.5)),b=T(i+vec2(1.5,.5)),c=T(i+vec2(.5,1.5)),d=T(i+vec2(1.5,1.5));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}' +
@@ -296,14 +299,21 @@
     'vec3 env=mix(gnd,sky,smoothstep(-.09,.09,y))-rim*rim*.06;' +
     'float specC=pow(clamp(dot(reflect(-L,Nc),vec3(0.,0.,1.)),0.,1.),60.)*.6;' +
     'vec3 base=mix(gel,env,uMetal);float lum=dot(base,vec3(.3333));float spec=mix(specG,specC,uMetal);' +
-    // ink: pale fill, dark lines where the ink ends and along the letter rims
-    'float d=D(vUv);float g=length(vec2(D(vUv+vec2(uSTx.x*1.5,0.))-D(vUv-vec2(uSTx.x*1.5,0.)),D(vUv+vec2(0.,uSTx.y*1.5))-D(vUv-vec2(0.,uSTx.y*1.5))));' +
-    'float ink=smoothstep(.03,.6,d);vec3 deep=uInk;' +
-    'vec3 inkCol=mix(vec3(.80,.83,.92),deep,smoothstep(.25,.95,d));' +
-    'inkCol=mix(inkCol,deep*.8,clamp(g*7.,0.,1.)*.85);' +
-    'inkCol=mix(inkCol,deep*.75,rim*rim*smoothstep(.08,.5,d)*.8);' +
-    'inkCol*=mix(.88+.17*dif,.6+.5*lum,uMetal);' +
-    'vec3 col=mix(base,inkCol,ink)+spec*(1.-.4*ink);' +
+    // ink ball that follows the pointer: stretches along the movement and wobbles more the faster it moves
+    'vec2 q=vec2(vUv.x,vUv.y*uAsp);vec2 bc=vec2(uBC.x,uBC.y*uAsp);vec2 dv=q-bc;' +
+    'float sp=length(uBV);vec2 vd=sp>1e-5?uBV/sp:vec2(1.,0.);float s=clamp(sp*9.,0.,.9);' +
+    'float al=dot(dv,vd);float pe=dot(dv,vec2(-vd.y,vd.x));al/=al<0.?1.+s*1.6:1.+s*.5;' +
+    'float bd=length(vec2(al,pe*(1.+s*.45)));' +
+    'float wob=(fbm(q*5.+vec2(uBT*.35,-uBT*.25))-.5)*min(uBR,.14)*(.55+s*1.2)+(fbm(q*16.-uBT*.2)-.5)*.02*min(1.,uBR*8.);' +
+    'float ball=1.-smoothstep(uBR-.004,uBR+.004,bd+wob);' +
+    // trail: the swirling ink the ball leaves behind
+    'float d=D(vUv+(vec2(fbm(q*9.),fbm(q*9.+17.3))-.5)*uSTx*6.);float edge=fbm(q*26.+3.1)-.5;' +
+    'float trail=smoothstep(.10,.26,d+edge*.06);' +
+    'vec3 inner=vec3(.114,.208,.392);vec3 outer=vec3(.039,.059,.157);' +
+    'vec3 tCol=mix(outer,inner,smoothstep(.2,.8,d));' +
+    'vec3 bCol=mix(inner,outer,clamp(bd/max(uBR,.001),0.,1.));' +
+    'float ink=max(ball,trail);vec3 inkCol=mix(tCol,bCol,ball);inkCol*=mix(.8+.5*dif,.55+.65*lum,uMetal);' +
+    'vec3 col=mix(base,inkCol,ink)+spec*(1.-.45*ink);' +
     'gl_FragColor=vec4(col*m,m);}';
 
   function start(wrap, canvas) {
@@ -429,7 +439,7 @@
       gl.uniform1f(pr.u.uR, 0.0010 / aspect);
       gl.uniform1f(pr.u.uIsVel, 1); gl.uniform3f(pr.u.uVal, dx, dy, 0);
       bindTex(0, vel.a.t, pr.u.uSrc); draw(vel.b); vel.swap();
-      gl.uniform1f(pr.u.uR, 0.0005 / aspect);
+      gl.uniform1f(pr.u.uR, 0.00016 / aspect);
       gl.uniform1f(pr.u.uIsVel, 0); gl.uniform3f(pr.u.uVal, 0, 0, amount);
       bindTex(0, dye.a.t, pr.u.uSrc); draw(dye.b); dye.swap();
     }
@@ -449,48 +459,96 @@
       var pr = P.render;
       gl.useProgram(pr.p);
       gl.uniform2f(pr.u.uMTx, 1 / mask.w, 1 / mask.h); gl.uniform2f(pr.u.uSTx, 1 / simW, 1 / simH); gl.uniform3f(pr.u.uInk, INK[0], INK[1], INK[2]); gl.uniform1f(pr.u.uLin, simLinear ? 1 : 0); gl.uniform1f(pr.u.uMetal, METAL);
+      gl.uniform1f(pr.u.uAsp, mask.aspect); gl.uniform2f(pr.u.uBC, ballC[0], ballC[1]); gl.uniform1f(pr.u.uBR, ballR); gl.uniform2f(pr.u.uBV, ballV[0], ballV[1]); gl.uniform1f(pr.u.uBT, performance.now() / 1000);
       bindTex(0, maskTex, pr.u.uMask); bindTex(1, dye.a.t, pr.u.uDye);
       gl.clearColor(0, 0, 0, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT);
       draw(null);
     }
 
     // ----- pointer input
-    var last = null, lastInput = 0, running = false, visible = true, pending = [];
+    // A ball of navy ink follows the pointer inside the name. Faster movement stretches it and
+    // makes it wobble more; it leaves a swirling ink trail that fades; a click makes it swell.
+    var GROW_DELAY = 250, GROW_MS = 1400;                // after hovering this long the ball starts filling the whole name
+    var BALL_R = 0.075;                                  // resting ball radius, as a fraction of the name's width
+    var ballC = [0.5, 0.5], target = [0.5, 0.5], ballR = 0, ballV = [0, 0], burst = 0;
+    var enterAt = 0;
+    var running = false, visible = true, over = false, tapTimer = 0, lastInput = 0, last = null, pending = [];
     function toUv(e) {
       var r = canvas.getBoundingClientRect();
-      return { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height, t: performance.now() };
+      return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
     }
-    function onMove(e) {
-      var p = toUv(e);
-      if (p.x < -0.05 || p.x > 1.05 || p.y < -0.1 || p.y > 1.1) { last = null; return; }
+    function trail(p) {
       if (last) {
-        var dx = p.x - last.x, dy = (p.y - last.y) * mask.aspect;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        var n = Math.min(12, Math.max(1, Math.ceil(dist / 0.012)));
+        var dx = p[0] - last[0], dy = p[1] - last[1];
+        var n = Math.min(12, Math.max(1, Math.ceil(Math.hypot(dx, dy * mask.aspect) / 0.012)));
         for (var i = 1; i <= n; i++) {
           var f = i / n;
-          pending.push([last.x + (p.x - last.x) * f, last.y + (p.y - last.y) * f, dx * 9 / n * 4, (p.y - last.y) * 9 / n * 4 * mask.aspect, 0.09]);
+          pending.push([last[0] + dx * f, last[1] + dy * f, dx * 36 / n, dy * 36 / n * mask.aspect, 0.07]);
         }
-      } else pending.push([p.x, p.y, 0, 0, 0.10]);
-      last = p; lastInput = p.t; wake();
+      }
+      last = p;
     }
-    wrap.addEventListener('pointermove', onMove, { passive: true });
-    wrap.addEventListener('pointerdown', onMove, { passive: true });
-    wrap.addEventListener('pointerleave', function () { last = null; }, { passive: true });
+    function enter(e) {
+      var p = toUv(e);
+      if (!over && ballR < 0.01) { ballC = p.slice(); ballV = [0, 0]; }
+      if (!over) enterAt = performance.now();
+      over = true; target = p; last = p; lastInput = performance.now(); wake();
+    }
+    function move(e) {
+      if (!over) return;
+      var p = toUv(e);
+      target = p; trail(p); lastInput = performance.now(); wake();
+    }
+    function leave() { over = false; last = null; wake(); }
+    wrap.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') enter(e); }, { passive: true });
+    wrap.addEventListener('pointermove', move, { passive: true });
+    wrap.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') leave(); }, { passive: true });
+    wrap.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') { clearTimeout(tapTimer); enter(e); }
+      else if (!over) enter(e);
+      var p = toUv(e);
+      burst = 0.06;                                      // click / tap: the ball swells and drops extra ink
+      pending.push([p[0], p[1], 0, 0, 0.35]);
+      lastInput = performance.now(); wake();
+    }, { passive: true });
+
+    // phone: the ink stays while the finger is down, then drains away shortly after lifting it
+    function lift(e) { if (e.pointerType === 'touch') { clearTimeout(tapTimer); tapTimer = setTimeout(leave, 1000); } }
+    wrap.addEventListener('pointerup', lift, { passive: true });
+    wrap.addEventListener('pointercancel', lift, { passive: true });
 
     function frame() {
       if (!running) return;
+      // the ball eases after the pointer, so quick moves make it lag and stretch
+      var px = ballC[0], py = ballC[1];
+      ballC[0] += (target[0] - ballC[0]) * 0.32;
+      ballC[1] += (target[1] - ballC[1]) * 0.32;
+      var vx = ballC[0] - px, vy = (ballC[1] - py) * mask.aspect;
+      ballV[0] = ballV[0] * 0.75 + vx * 0.25;
+      ballV[1] = ballV[1] * 0.75 + vy * 0.25;
+      var speed = Math.hypot(ballV[0], ballV[1]);
+      burst *= 0.9;
+      var hoverMs = over ? performance.now() - enterAt : 0;
+      // the longer the pointer stays, the bigger the ball, until it covers the whole name
+      var g = Math.max(0, Math.min(1, (hoverMs - GROW_DELAY) / GROW_MS));
+      g = g * g * (3 - 2 * g);
+      var a = mask.aspect, full = 0;
+      [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function (k) { full = Math.max(full, Math.hypot(k[0] - ballC[0], (k[1] - ballC[1]) * a)); });
+      var rT = over ? BALL_R + Math.min(0.03, speed * 1.2) + burst + g * (full + 0.06 - BALL_R) : 0;
+      ballR += (rT - ballR) * (over ? 0.24 : 0.06);   // grows quickly, drains back slowly
+      if (ballR < 0.0005 && !over) ballR = 0;
+
       for (var i = 0; i < pending.length; i++) { var s = pending[i]; splat(s[0], s[1], Math.max(-1, Math.min(1, s[2])), Math.max(-1, Math.min(1, s[3])), s[4]); }
       pending.length = 0;
       step(); render();
-      // sleep after ~12 s without input (ink has faded by then)
-      if (performance.now() - lastInput > 12000 || !visible) { running = false; return; }
+      // sleep once the ball is gone and the trail has faded
+      if (!visible || (!over && ballR === 0 && performance.now() - lastInput > 9000)) { running = false; return; }
       requestAnimationFrame(frame);
     }
     function wake() { if (!running && visible) { running = true; requestAnimationFrame(frame); } }
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && performance.now() - lastInput < 12000) wake(); }, { rootMargin: '100px' }).observe(wrap);
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && (over || ballR > 0 || performance.now() - lastInput < 9000)) wake(); }, { rootMargin: '100px' }).observe(wrap);
     }
 
     var rsT = 0;

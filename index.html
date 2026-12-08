@@ -63,24 +63,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: filter 0.5s ease;
-    }
-    /* Hover: accent-blue wash (--accent #25499d) rising from the bottom */
-    .hero__portrait::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top,
-        rgba(37, 73, 157, 0.85) 0%,
-        rgba(37, 73, 157, 0.45) 45%,
-        rgba(37, 73, 157, 0) 85%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-    }
-    @media (hover: hover) {
-      .hero__portrait:hover::after { opacity: 1; }
-      .hero__portrait:hover img { filter: grayscale(0.45); }
     }
     @media (min-width: 1000px) {
       .hero__grid {
@@ -358,7 +340,7 @@
 
   <main class="hero">
     <div class="hero__grid">
-      <div class="hero__portrait rise"><img src="./assets/josefine-portrett.webp" alt="Portrett av Josefine" width="640" height="640" decoding="async" fetchpriority="high"></div>
+      <div class="hero__portrait rise"><img data-ink-photo src="./assets/josefine-portrett.webp" alt="Portrett av Josefine" width="640" height="640" decoding="async" fetchpriority="high"></div>
       <div class="hero__text">
         <p class="hero__eyebrow rise">UX/UI &amp; grafisk design</p>
         <h1 class="hero__name">
@@ -481,5 +463,6 @@
 
 <script data-goatcounter="https://designbyjosefine.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="./fluid-footer.js" defer></script>
+  <script src="./ink-photo.js" defer></script>
 </body>
 </html>
