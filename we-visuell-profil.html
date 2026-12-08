@@ -859,6 +859,35 @@
     /* "Se prosess" button — page's own deep green (WE's primary brand color) instead of site default black */
     .proj-prosess-btn { color: #0F4A42; border-color: #0F4A42; }
     .proj-prosess-btn:hover { background: #0F4A42; color: #fff; }
+
+    /* ── Mobile: research shown as a plain list (image above its text), no scroll-fade effect ── */
+    @media (max-width: 800px) {
+      .we-research__grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      .we-research__sticky, .we-research__frame, .we-research__steps { display: contents; }
+      .we-research__img { position: static; opacity: 1; transition: none; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #fafafa; }
+      .we-research__swot { aspect-ratio: auto; }
+      .we-research__step, .we-research__step.is-active { opacity: 1; transition: none; max-width: none; margin-bottom: 28px; }
+      .we-research__img[data-step="0"] { order: 1; } .we-research__step[data-step="0"] { order: 2; }
+      .we-research__img[data-step="1"] { order: 3; } .we-research__step[data-step="1"] { order: 4; }
+      .we-research__img[data-step="2"] { order: 5; } .we-research__step[data-step="2"] { order: 6; }
+      /* Primær- og støttefarger side by side */
+      .we-palette-row { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
+      .we-palette { gap: 6px !important; }
+    }
+    @media (max-width: 600px) {
+      /* Mønster: smaller, on one line, still spinning */
+      .we-monster-imgs { flex-direction: row !important; justify-content: center; gap: 24px !important; }
+      .we-monster-img { width: min(130px, 38vw) !important; max-width: none; animation: we-spin 18s linear infinite !important; }
+      .we-monster-img:nth-child(2) { animation-direction: reverse !important; animation-duration: 24s !important; }
+      /* Bildebruk: smaller images */
+      #weStripTrack .strip-ss__slide { height: 260px !important; }
+      .we-palette-group-title { font-size: 12px; }
+      .we-swatch__inner { height: 64px !important; }
+      .we-swatch__use { display: none; }
+    }
+    @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+      .we-monster-img { animation: none !important; }
+    }
   </style>
 </head>
 

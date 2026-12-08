@@ -138,13 +138,20 @@
         if (/^(SCRIPT|STYLE|TEMPLATE|LINK)$/.test(el.tagName)) { el = el.previousElementSibling; if (!el) break; }
         var r = el.getBoundingClientRect();
         if (r.height < 2) continue;
+        if (r.width < document.documentElement.clientWidth * 0.9) continue; // ignore cards/labels: only full-width bands count
         var c = getComputedStyle(el).backgroundColor;
         if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) best = c;
       }
       return best;
     }
+    function skip(el) {
+      if (/^(SCRIPT|STYLE|TEMPLATE|LINK|DIALOG)$/.test(el.tagName)) return true;
+      var r = el.getBoundingClientRect(), pos = getComputedStyle(el).position;
+      // toasts, popups and other floating or narrow things are not "the content above"
+      return r.height < 2 || pos === 'fixed' || pos === 'absolute' || r.width < document.documentElement.clientWidth * 0.9;
+    }
     var prev = footer.previousElementSibling;
-    while (prev && (/^(SCRIPT|STYLE|TEMPLATE|LINK)$/.test(prev.tagName) || prev.getBoundingClientRect().height < 2)) prev = prev.previousElementSibling;
+    while (prev && skip(prev)) prev = prev.previousElementSibling;
     var c = prev ? deepestLast(prev) : '';
     footer.style.backgroundColor = c || bgOf(document.body) || '';
   }
