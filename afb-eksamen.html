@@ -250,6 +250,37 @@
     .afb-gallery .afb-caption { margin: 16px 0 0; }
     @media (max-width: 760px) { .afb-gallery { grid-template-columns: 1fr; } }
 
+    /* «Øv på ett tema om gangen» — text and list beside the heading, then the filter screenshot */
+    /* Small screenshot under the heading; click to enlarge it to full width, and the text drops down below it */
+    .afb-filter { grid-template-areas: "head prose" "fig prose"; grid-template-rows: auto 1fr; }
+    .afb-filter > .afb-stmt__heading { grid-area: head; }
+    .afb-filter > .afb-stmt__prose { grid-area: prose; }
+    .afb-filter__fig { grid-area: fig; align-self: start; margin: clamp(8px, 1.5vw, 20px) 0 0; }
+    .afb-filter.is-expanded { grid-template-areas: "head head" "fig fig" "prose prose"; grid-template-rows: auto auto auto; }
+    .afb-filter.is-expanded > .afb-stmt__prose { max-width: 82ch; }
+    .afb-filter.is-expanded .afb-filter__fig { margin: calc(var(--fig-gap) * 0.6) 0 calc(var(--fig-gap) * 0.4); }
+    .afb-filter__zoom { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: zoom-in; position: relative; }
+    .afb-filter.is-expanded .afb-filter__zoom { cursor: zoom-out; }
+    .afb-filter__zoom:focus-visible { outline: 2px solid var(--afb-ink); outline-offset: 4px; }
+    .afb-filter__hint { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(30, 20, 21, .78); color: #fff; font-family: var(--afb-sans); font-size: 13px; font-weight: 500; line-height: 1; transition: background .15s; }
+    .afb-filter__zoom:hover .afb-filter__hint { background: var(--afb-red); }
+    .afb-filter__fig, .afb-filter > .afb-stmt__prose { transform-origin: 0 0; }
+    @media (max-width: 900px) {
+      .afb-filter, .afb-filter.is-expanded { grid-template-areas: "head" "prose" "fig"; grid-template-rows: auto; }
+      .afb-filter__fig, .afb-filter.is-expanded .afb-filter__fig { margin: 8px 0 0; }
+      .afb-filter__zoom, .afb-filter.is-expanded .afb-filter__zoom { cursor: default; }
+      .afb-filter__hint { display: none; }
+    }
+    /* Browser frame drawn in CSS around the screenshot: title bar with traffic lights and an address field */
+    .afb-browser { border: 1px solid var(--afb-hairline); border-radius: 10px 10px 0 0; overflow: hidden; background: #fff; box-shadow: 0 12px 24px rgba(30, 20, 21, .12); }
+    .afb-browser__bar { display: grid; width: 100%; box-sizing: border-box; grid-template-columns: 1fr minmax(0, 2.2fr) 1fr; align-items: center; gap: 12px; padding: clamp(8px, 1vw, 12px) clamp(10px, 1.4vw, 16px); background: #EEEBEA; border-bottom: 1px solid var(--afb-hairline); }
+    .afb-browser__dots { display: flex; align-items: center; gap: clamp(5px, .6vw, 8px); }
+    .afb-browser__dots span { display: block; width: clamp(8px, .9vw, 12px); aspect-ratio: 1; border-radius: 50%; background: #FF5F57; }
+    .afb-browser__dots span:nth-child(2) { background: #FEBC2E; }
+    .afb-browser__dots span:nth-child(3) { background: #28C840; }
+    .afb-browser__url { display: block; font-family: var(--afb-sans); font-size: clamp(10px, 1vw, 13px); line-height: 1; color: var(--afb-ink-muted); background: #fff; border-radius: 999px; padding: clamp(5px, .6vw, 7px) 14px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .afb-filter__fig img { display: block; width: 100%; height: auto; }
+
     .afb-summary__row dd.afb-summary__dd--text { font-weight: 400; color: #3A2F30; }
     .afb-btn--end { margin-top: 8px; }
 
@@ -424,7 +455,7 @@
         <div class="afb-summary__card">
           <p class="afb-summary__label">Prosjekt</p>
           <h2 class="afb-summary__heading">Et øvingsverktøy laget av en student, for studenter</h2>
-          <p class="afb-summary__body">En gratis nettside for nasjonal eksamen i anatomi, fysiologi og biokjemi (AFB), bygget på notatene mine fra hele semesteret. Den har flashcards, tidligere NOKUT-eksamener, automatisk retting og statistikk over egen fremgang.</p>
+          <p class="afb-summary__body">En gratis nettside for nasjonal eksamen i anatomi, fysiologi og biokjemi (AFB), bygget på notatene mine fra hele semesteret. Den har flashcards, tidligere NOKUT-eksamener, automatisk retting og statistikk over egen fremgang. Eksamensoppgavene er sortert etter pensum, slik at man kan øve strukturert på ett tema om gangen.</p>
         </div>
         <div class="afb-summary__card afb-summary__card--meta">
           <dl class="afb-summary__meta">
@@ -466,6 +497,7 @@
         <li class="afb-stats__item"><span class="afb-stats__num">1&nbsp;100+</span><span class="afb-stats__label">flashcards</span></li>
         <li class="afb-stats__item"><span class="afb-stats__num">700+</span><span class="afb-stats__label">oppgaver med automatisk retting</span></li>
         <li class="afb-stats__item"><span class="afb-stats__num">22</span><span class="afb-stats__label">tidligere NOKUT-eksamener</span></li>
+        <li class="afb-stats__item"><span class="afb-stats__num">125</span><span class="afb-stats__label">undertemaer</span></li>
         <li class="afb-stats__item afb-stats__item--range"><span class="afb-stats__num">2016–2026</span><span class="afb-stats__label">år med eksamener</span></li>
       </ul>
     </section>
@@ -499,7 +531,7 @@
               <div class="afb-modes__item">
                 <h3 class="afb-modes__tab"><span class="afb-modes__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 13l2 2 4-4"/></svg></span>Eksamen</h3>
                 <div class="afb-modes__panel">
-                  <p class="afb-modes__body"><mark>Tidligere interaktive NOKUT-eksamener</mark> fra 2016–2026 med fasit og forklaring, også figuroppgaver. Kan tas som en hel eksamen på tid.</p>
+                  <p class="afb-modes__body"><mark>Øv per kapittel og undertema</mark>, eller ta en hel eksamen fra et bestemt år. Tidligere NOKUT-eksamener fra 2016–2026 med fasit og forklaring, også figuroppgaver.</p>
                 </div>
               </div>
               <figure class="afb-feature__media">
@@ -539,8 +571,38 @@
 
       <section class="afb-stmt reveal">
         <div class="afb-stmt__inner">
+          <p class="afb-stmt__eyebrow">Det brukerne liker best</p>
+          <div class="afb-stmt__row afb-filter" id="afbFilter">
+            <h2 class="afb-stmt__heading">Øv på ett tema om gangen</h2>
+            <figure class="afb-filter__fig afb-browser">
+              <button type="button" class="afb-filter__zoom" aria-expanded="false" aria-label="Forstørr skjermbildet">
+                <span class="afb-browser__bar" aria-hidden="true">
+                  <span class="afb-browser__dots"><span></span><span></span><span></span></span>
+                  <span class="afb-browser__url">afb-eksamen.github.io</span>
+                </span>
+                <img src="./assets/afb/afb-filter-undertema.webp" srcset="./assets/afb/afb-filter-undertema-1000.webp 1000w, ./assets/afb/afb-filter-undertema.webp 2000w" sizes="(max-width: 900px) 100vw, 1120px" width="2000" height="987" alt="Eksamensdelen med Per kapittel valgt, kapittel 6 Nervesystemet og en åpen liste over undertemaer, med Synapser og nevrotransmittere markert." loading="lazy" decoding="async">
+                <span class="afb-filter__hint" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span class="afb-filter__hint-text">Forstørr</span></span>
+              </button>
+            </figure>
+            <div class="afb-stmt__prose">
+              <p>Av alt på siden er dette det som har hjulpet meg og de rundt meg mest, og det brukerne sier de er aller mest fornøyde med.</p>
+              <p>I stedet for å ta hele eksamener og håpe at svakhetene dukker opp, kan man øve på ett tema til det sitter. Alle NOKUT-oppgavene er sortert etter kapittel og undertema. Velger du «Synapser og nevrotransmittere», får du bare oppgavene om det, uansett hvilket år de er fra.</p>
+              <ul class="afb-list">
+              <li>Ekte eksamensoppgaver, merket med hvilken eksamen de kommer fra og hvor mange poeng de gir.</li>
+              <li>Fasit fra sensorveiledningen fra samme eksamen.</li>
+              <li>Velg mellom én oppgave om gangen eller alle på én side.</li>
+              <li>Når du trykker Ferdig, ser du resultatet per undertema og en liste over oppgavene du bør se på igjen.</li>
+              <li>«Start på nytt» nullstiller undertemaet, så du kan øve på det igjen.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="afb-stmt reveal">
+        <div class="afb-stmt__inner">
           <p class="afb-stmt__eyebrow">Brukertesting</p>
-          <h2 class="afb-stmt__heading">Testet og forbedret sammen med medstudenter</h2>
+          <h2 class="afb-stmt__heading">Testet og forbedret sammen med tidligere sykepleierstudenter og medstudenter</h2>
           <p class="afb-swipe" aria-hidden="true">Sveip for flere →</p>
           <ul class="afb-test__grid">
             <li class="afb-test__card">
@@ -548,7 +610,7 @@
               <div class="afb-test__body">
                 <h3 class="afb-test__title">For tunge fyll-inn-oppgaver</h3>
                 <dl class="afb-test__steps">
-                  <dt>Problem</dt><dd>Medstudenter syntes noen fyll-inn-oppgaver hadde for mange tomme felt og var vanskelige å gjette.</dd>
+                  <dt>Problem</dt><dd>Testerne syntes noen fyll-inn-oppgaver hadde for mange tomme felt og var vanskelige å gjette.</dd>
                   <dt>Endring</dt><dd>Maks seks felt per oppgave, valgt tilfeldig hver gang, og korte hint i parentes.</dd>
                   <dt>Hvorfor</dt><dd>Oppgavene skal gi mestring og repetisjon, ikke føles som en gjettelek.</dd>
                 </dl>
@@ -560,7 +622,7 @@
                 <h3 class="afb-test__title">Rettingen må være rettferdig</h3>
                 <dl class="afb-test__steps">
                   <dt>Problem</dt><dd>Riktige svar med andre ord eller skrivefeil ble underkjent. Samtidig ble enkelte feil svar godkjent fordi de lignet på riktige.</dd>
-                  <dt>Endring</dt><dd>Rettingen ble justert etter eksemplene medstudentene sendte inn, og brukeren fikk mulighet til å overstyre den.</dd>
+                  <dt>Endring</dt><dd>Rettingen ble justert etter eksemplene testerne sendte inn, og brukeren fikk mulighet til å overstyre den.</dd>
                   <dt>Hvorfor</dt><dd>Studentene vil øve på faget, ikke på å formulere seg slik maskinen forventer.</dd>
                 </dl>
               </div>
@@ -577,7 +639,7 @@
               </div>
             </li>
           </ul>
-          <p class="afb-test__note afb-desk">Tilbakemeldingene kom direkte fra brukerne, via en diskret meldingsknapp nederst på siden og i samtaler med medstudenter.</p>
+          <p class="afb-test__note afb-desk">Tilbakemeldingene kom direkte fra brukerne, via en diskret meldingsknapp nederst på siden og i samtaler med tidligere sykepleierstudenter og medstudenter.</p>
         </div>
       </section>
 
@@ -658,7 +720,7 @@
           <div class="afb-stmt__row">
             <h2 class="afb-stmt__heading">Refleksjon og veien videre</h2>
             <div class="afb-stmt__prose">
-              <p>Det viktigste jeg lærte, var verdien av å teste med ekte brukere tidlig. Flere av de største forbedringene, som færre tomme felt og fast rekkefølge i eksamensvisningen, kom fra medstudenter og ikke fra mine egne antakelser.</p>
+              <p>Det viktigste jeg lærte, var verdien av å teste med ekte brukere tidlig. Flere av de største forbedringene, som færre tomme felt og fast rekkefølge i eksamensvisningen, kom fra tidligere sykepleierstudenter og medstudenter, ikke fra mine egne antakelser.</p>
               <p>Neste steg er en tilsvarende plattform for sykdomslære, og å gjøre siden tilgjengelig som app på mobilen.</p>
               <a class="afb-btn afb-btn--end" href="https://afb-eksamen.github.io" target="_blank" rel="noopener">
                 Besøk nettsiden
@@ -774,6 +836,50 @@
           if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function() {}); } else { v.pause(); }
         }, { threshold: 0.25 }).observe(v);
       }
+    })();
+
+    // «Øv på ett tema om gangen»: click the screenshot to enlarge it; the text slides down below it
+    (function() {
+      var row = document.getElementById('afbFilter');
+      if (!row) return;
+      var btn = row.querySelector('.afb-filter__zoom');
+      var hint = row.querySelector('.afb-filter__hint-text');
+      var desk = window.matchMedia('(min-width: 901px)');
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      btn.addEventListener('click', function() {
+        if (!desk.matches) return;
+        var open = !row.classList.contains('is-expanded');
+        function apply() {
+          row.classList.toggle('is-expanded', open);
+          btn.setAttribute('aria-expanded', String(open));
+          btn.setAttribute('aria-label', open ? 'Forminsk skjermbildet' : 'Forstørr skjermbildet');
+          hint.textContent = open ? 'Forminsk' : 'Forstørr';
+        }
+        if (calm.matches || !row.animate) { apply(); return; }
+        // FLIP: measure, switch layout, then animate each part from where it was to where it is now
+        var fig = row.querySelector('.afb-filter__fig');
+        var prose = row.querySelector('.afb-stmt__prose');
+        var head = row.querySelector('.afb-stmt__heading');
+        [fig, prose, head].forEach(function(el) { el.getAnimations().forEach(function(a) { a.cancel(); }); });
+        var f0 = fig.getBoundingClientRect(), p0 = prose.getBoundingClientRect(), h0 = head.getBoundingClientRect();
+        apply();
+        var f1 = fig.getBoundingClientRect(), p1 = prose.getBoundingClientRect(), h1 = head.getBoundingClientRect();
+        var ease = 'cubic-bezier(.65, 0, .25, 1)', dur = 700;
+        fig.animate([
+          { transform: 'translate(' + (f0.left - f1.left) + 'px,' + (f0.top - f1.top) + 'px) scale(' + (f0.width / f1.width) + ',' + (f0.height / f1.height) + ')' },
+          { transform: 'none' }
+        ], { duration: dur, easing: ease });
+        // The text reflows to its new width, so it glides into place while fading back in
+        prose.animate([
+          { transform: 'translate(' + (p0.left - p1.left) + 'px,' + (p0.top - p1.top) + 'px)', opacity: 0 },
+          { opacity: 0, offset: 0.25 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: dur + 100, easing: ease });
+        head.animate([
+          { transform: 'translate(' + (h0.left - h1.left) + 'px,' + (h0.top - h1.top) + 'px)', opacity: 0.4 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: dur, easing: ease });
+      });
     })();
 
     // Highlighter: each folder card sweeps its own marks in once it is properly in view
